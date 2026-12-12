@@ -1,0 +1,6 @@
+{
+  "name": "P2P Rental – Nền tảng cho thuê đồ giữa cá nhân",
+  "description": "Nền tảng kết nối cho thuê và thuê đồ cá nhân theo ngày an toàn tại Việt Nam, hỗ trợ đặt lịch, tiền cọc, đánh giá hai chiều và xử lý tranh chấp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

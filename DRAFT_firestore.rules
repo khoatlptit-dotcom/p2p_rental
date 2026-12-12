@@ -1,0 +1,391 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Global Hardened Helpers ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'khoatl.ptit@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // ---------- Connection Check ----------
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // ---------- Admin Registry ----------
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(adminId) && isAdmin();
+    }
+
+    // ---------- Users (Split Collection PII Isolation) ----------
+    function isValidPublicProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'name', 'ratingAvg', 'ratingCount', 'isLocked', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'name', 'avatar', 'city', 'bio', 'ratingAvg', 'ratingCount', 'isLocked', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && isValidString(data.name, 2, 100)
+        && (!('avatar' in data) || isValidString(data.avatar, 0, 500))
+        && (!('city' in data) || isValidString(data.city, 0, 120))
+        && (!('bio' in data) || isValidString(data.bio, 0, 600))
+        && data.ratingAvg is number && data.ratingAvg >= 0 && data.ratingAvg <= 5
+        && data.ratingCount is int && data.ratingCount >= 0
+        && data.isLocked is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'phone', 'address', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && isValidString(data.email, 3, 180)
+        && (!('phone' in data) || isValidString(data.phone, 0, 30))
+        && (!('address' in data) || isValidString(data.address, 0, 250))
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/public/{docId} {
+      allow get: if isValidId(userId) && isValidId(docId) && docId == 'profile';
+      allow list: if false;
+      allow create: if isValidId(userId) && docId == 'profile'
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidPublicProfile(incoming(), userId)
+        && incoming().isLocked == false
+        && incoming().ratingAvg == 0
+        && incoming().ratingCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && docId == 'profile'
+        && isVerifiedUser()
+        && isValidPublicProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().isLocked == existing().isLocked
+            && incoming().ratingAvg == existing().ratingAvg
+            && incoming().ratingCount == existing().ratingCount
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'avatar', 'city', 'bio', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /users/{userId}/private/{docId} {
+      allow get: if isValidId(userId) && docId == 'info' && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isValidId(userId) && docId == 'info'
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidPrivateInfo(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && docId == 'info'
+        && isVerifiedUser()
+        && (isOwner(userId) || isAdmin())
+        && isValidPrivateInfo(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'address', 'updatedAt']);
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // ---------- Rental Items ----------
+    function isValidItem(data) {
+      return data.keys().hasAll(['ownerId', 'ownerName', 'title', 'description', 'category', 'pricePerDay', 'depositAmount', 'location', 'images', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'ownerName', 'title', 'description', 'category', 'pricePerDay', 'depositAmount', 'location', 'images', 'status', 'adminNote', 'ratingAvg', 'ratingCount', 'rentCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isValidString(data.ownerName, 2, 100)
+        && isValidString(data.title, 5, 160)
+        && isValidString(data.description, 20, 3000)
+        && data.category in ['camera', 'camping', 'music', 'electronics', 'luggage', 'diy', 'sports', 'other']
+        && data.pricePerDay is number && data.pricePerDay >= 10000 && data.pricePerDay <= 50000000
+        && data.depositAmount is number && data.depositAmount >= 0 && data.depositAmount <= 200000000
+        && isValidString(data.location, 2, 150)
+        && data.images is list && data.images.size() >= 1 && data.images.size() <= 6
+        && isValidString(data.images[0], 1, 500)
+        && data.status in ['draft', 'pending', 'approved', 'rejected', 'hidden']
+        && (!('adminNote' in data) || isValidString(data.adminNote, 0, 500))
+        && (!('ratingAvg' in data) || (data.ratingAvg is number && data.ratingAvg >= 0 && data.ratingAvg <= 5))
+        && (!('ratingCount' in data) || (data.ratingCount is int && data.ratingCount >= 0))
+        && (!('rentCount' in data) || (data.rentCount is int && data.rentCount >= 0))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /items/{itemId} {
+      allow get: if isValidId(itemId) && (
+        existing().status == 'approved' ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'approved' ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isValidId(itemId)
+        && isVerifiedUser()
+        && isValidItem(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status in ['draft', 'pending']
+        && (!('adminNote' in incoming()) || incoming().adminNote == '')
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId)
+        && isVerifiedUser()
+        && isValidItem(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid
+            && incoming().status in ['draft', 'pending', 'hidden']
+            && (!('adminNote' in incoming()) || incoming().adminNote == existing().adminNote)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'category', 'pricePerDay', 'depositAmount', 'location', 'images', 'status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(itemId) && isVerifiedUser() && (
+        isAdmin() || existing().ownerId == request.auth.uid
+      );
+    }
+
+    // ---------- Bookings ----------
+    function isValidBooking(data) {
+      return data.keys().hasAll(['itemId', 'itemTitle', 'renterId', 'ownerId', 'startDate', 'endDate', 'rentalDays', 'rentalFee', 'depositAmount', 'platformFee', 'totalAmount', 'depositPaid', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['itemId', 'itemTitle', 'renterId', 'ownerId', 'startDate', 'endDate', 'rentalDays', 'rentalFee', 'depositAmount', 'platformFee', 'totalAmount', 'depositPaid', 'status', 'note', 'ownerConfirmedHandover', 'renterConfirmedHandover', 'ownerConfirmedReturn', 'renterConfirmedReturn', 'createdAt', 'updatedAt'])
+        && isValidId(data.itemId)
+        && isValidString(data.itemTitle, 1, 160)
+        && isValidId(data.renterId)
+        && isValidId(data.ownerId)
+        && data.renterId != data.ownerId
+        && isValidString(data.startDate, 8, 40)
+        && isValidString(data.endDate, 8, 40)
+        && data.rentalDays is int && data.rentalDays >= 1 && data.rentalDays <= 365
+        && data.rentalFee is number && data.rentalFee >= 0
+        && data.depositAmount is number && data.depositAmount >= 0
+        && data.platformFee is number && data.platformFee >= 0
+        && data.totalAmount is number && data.totalAmount >= 0
+        && data.depositPaid is bool
+        && data.status in ['PENDING', 'APPROVED', 'REJECTED', 'CANCELLED', 'HANDED_OVER', 'RETURNED', 'DISPUTED', 'COMPLETED']
+        && (!('note' in data) || isValidString(data.note, 0, 800))
+        && (!('ownerConfirmedHandover' in data) || data.ownerConfirmedHandover is bool)
+        && (!('renterConfirmedHandover' in data) || data.renterConfirmedHandover is bool)
+        && (!('ownerConfirmedReturn' in data) || data.ownerConfirmedReturn is bool)
+        && (!('renterConfirmedReturn' in data) || data.renterConfirmedReturn is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isBookingParticipant(data) {
+      return isSignedIn() && (data.renterId == request.auth.uid || data.ownerId == request.auth.uid);
+    }
+
+    function isNonTerminalBooking(data) {
+      return !(data.status in ['COMPLETED', 'REJECTED', 'CANCELLED']);
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && (isBookingParticipant(existing()) || isAdmin());
+      allow list: if isSignedIn() && (
+        existing().renterId == request.auth.uid ||
+        existing().ownerId == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isValidId(bookingId)
+        && isVerifiedUser()
+        && isValidBooking(incoming())
+        && incoming().renterId == request.auth.uid
+        && incoming().status == 'PENDING'
+        && incoming().depositPaid == false
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/items/$(incoming().itemId))
+        && get(/databases/$(database)/documents/items/$(incoming().itemId)).data.ownerId == incoming().ownerId;
+      allow update: if isValidId(bookingId)
+        && isVerifiedUser()
+        && isValidBooking(incoming())
+        && incoming().itemId == existing().itemId
+        && incoming().renterId == existing().renterId
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isNonTerminalBooking(existing()) && (
+              // Renter action: pay deposit, cancel pending booking, or confirm handover/return
+              (
+                existing().renterId == request.auth.uid
+                && incoming().diff(existing()).affectedKeys().hasOnly(['depositPaid', 'status', 'renterConfirmedHandover', 'renterConfirmedReturn', 'updatedAt'])
+                && (
+                  (existing().status == 'PENDING' && incoming().status == 'CANCELLED' && incoming().depositPaid == existing().depositPaid) ||
+                  (existing().status in ['PENDING', 'APPROVED'] && incoming().status == existing().status && incoming().depositPaid == true) ||
+                  (existing().status in ['APPROVED', 'HANDED_OVER', 'RETURNED'] && incoming().depositPaid == existing().depositPaid && incoming().status in ['HANDED_OVER', 'RETURNED', 'DISPUTED', 'COMPLETED'])
+                )
+              ) ||
+              // Owner action: approve/reject pending booking, or confirm handover/return
+              (
+                existing().ownerId == request.auth.uid
+                && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'ownerConfirmedHandover', 'ownerConfirmedReturn', 'updatedAt'])
+                && (
+                  (existing().status == 'PENDING' && incoming().status in ['APPROVED', 'REJECTED']) ||
+                  (existing().status in ['APPROVED', 'HANDED_OVER', 'RETURNED'] && incoming().status in ['HANDED_OVER', 'RETURNED', 'DISPUTED', 'COMPLETED'])
+                )
+              )
+            )
+          )
+        );
+      allow delete: if isValidId(bookingId) && isAdmin();
+
+      // Pillar 1: Master Gate on subcollection messages
+      match /messages/{messageId} {
+        allow get: if isValidId(bookingId) && isValidId(messageId) && isSignedIn() && (
+          isAdmin() ||
+          get(/databases/$(database)/documents/bookings/$(bookingId)).data.renterId == request.auth.uid ||
+          get(/databases/$(database)/documents/bookings/$(bookingId)).data.ownerId == request.auth.uid
+        );
+        allow list: if isValidId(bookingId) && isSignedIn() && (
+          isAdmin() ||
+          get(/databases/$(database)/documents/bookings/$(bookingId)).data.renterId == request.auth.uid ||
+          get(/databases/$(database)/documents/bookings/$(bookingId)).data.ownerId == request.auth.uid
+        );
+        allow create: if isValidId(bookingId) && isValidId(messageId)
+          && isVerifiedUser()
+          && incoming().keys().hasAll(['bookingId', 'senderId', 'senderName', 'text', 'createdAt'])
+          && incoming().keys().hasOnly(['bookingId', 'senderId', 'senderName', 'text', 'createdAt'])
+          && incoming().bookingId == bookingId
+          && incoming().senderId == request.auth.uid
+          && isValidString(incoming().senderName, 1, 100)
+          && isValidString(incoming().text, 1, 1500)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/bookings/$(bookingId))
+          && (
+            get(/databases/$(database)/documents/bookings/$(bookingId)).data.renterId == request.auth.uid ||
+            get(/databases/$(database)/documents/bookings/$(bookingId)).data.ownerId == request.auth.uid
+          );
+        allow update, delete: if false;
+      }
+    }
+
+    // ---------- Reviews ----------
+    function isValidReview(data) {
+      return data.keys().hasAll(['bookingId', 'itemId', 'reviewerId', 'revieweeId', 'roleOfReviewer', 'rating', 'comment', 'createdAt'])
+        && data.keys().hasOnly(['bookingId', 'itemId', 'reviewerId', 'revieweeId', 'roleOfReviewer', 'rating', 'comment', 'createdAt'])
+        && isValidId(data.bookingId)
+        && isValidId(data.itemId)
+        && isValidId(data.reviewerId)
+        && isValidId(data.revieweeId)
+        && data.roleOfReviewer in ['renter', 'owner']
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && isValidString(data.comment, 5, 1000)
+        && data.createdAt is timestamp;
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if existing().rating >= 1;
+      allow create: if isValidId(reviewId)
+        && isVerifiedUser()
+        && isValidReview(incoming())
+        && incoming().reviewerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/bookings/$(incoming().bookingId))
+        && get(/databases/$(database)/documents/bookings/$(incoming().bookingId)).data.status == 'COMPLETED';
+      allow update: if false;
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    // ---------- Dispute Reports ----------
+    function isValidReport(data) {
+      return data.keys().hasAll(['bookingId', 'reporterId', 'reportedUserId', 'reasonType', 'reason', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['bookingId', 'reporterId', 'reportedUserId', 'reasonType', 'reason', 'status', 'resolutionAction', 'adminNote', 'createdAt', 'updatedAt'])
+        && isValidId(data.bookingId)
+        && isValidId(data.reporterId)
+        && isValidId(data.reportedUserId)
+        && data.reasonType in ['damage', 'late_return', 'missing_parts', 'mismatch', 'other']
+        && isValidString(data.reason, 10, 2000)
+        && data.status in ['open', 'resolved']
+        && (!('resolutionAction' in data) || isValidString(data.resolutionAction, 0, 40))
+        && (!('adminNote' in data) || isValidString(data.adminNote, 0, 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && isSignedIn() && (
+        isAdmin() ||
+        existing().reporterId == request.auth.uid ||
+        existing().reportedUserId == request.auth.uid
+      );
+      allow list: if isSignedIn() && (
+        isAdmin() ||
+        existing().reporterId == request.auth.uid ||
+        existing().reportedUserId == request.auth.uid
+      );
+      allow create: if isValidId(reportId)
+        && isVerifiedUser()
+        && isValidReport(incoming())
+        && incoming().reporterId == request.auth.uid
+        && incoming().status == 'open'
+        && (!('resolutionAction' in incoming()) || incoming().resolutionAction == '')
+        && (!('adminNote' in incoming()) || incoming().adminNote == '')
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/bookings/$(incoming().bookingId));
+      allow update: if isValidId(reportId)
+        && isAdmin()
+        && isValidReport(incoming())
+        && existing().status == 'open'
+        && incoming().bookingId == existing().bookingId
+        && incoming().reporterId == existing().reporterId
+        && incoming().reportedUserId == existing().reportedUserId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'resolutionAction', 'adminNote', 'updatedAt']);
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+  }
+}

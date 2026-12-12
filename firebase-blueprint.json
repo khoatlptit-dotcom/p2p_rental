@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "PublicUserProfile": {
+      "title": "PublicUserProfile",
+      "description": "Publicly visible marketplace profile of a user (no PII such as email or phone).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "avatar": { "type": "string", "maxLength": 500 },
+        "city": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "isLocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "ratingAvg", "ratingCount", "isLocked", "createdAt", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Strictly isolated PII document for an individual user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 250 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "RentalItem": {
+      "title": "RentalItem",
+      "description": "Peer-to-peer rental item listing.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 3000 },
+        "category": { "type": "string", "enum": ["camera", "camping", "music", "electronics", "luggage", "diy", "sports", "other"] },
+        "pricePerDay": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "location": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "images": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "pending", "approved", "rejected", "hidden"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "rentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "description", "category", "pricePerDay", "depositAmount", "location", "images", "status", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Rental booking agreement between renter and item owner.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "renterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "rentalDays": { "type": "integer" },
+        "rentalFee": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "depositPaid": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "CANCELLED", "HANDED_OVER", "RETURNED", "DISPUTED", "COMPLETED"] },
+        "note": { "type": "string", "maxLength": 800 },
+        "ownerConfirmedHandover": { "type": "boolean" },
+        "renterConfirmedHandover": { "type": "boolean" },
+        "ownerConfirmedReturn": { "type": "boolean" },
+        "renterConfirmedReturn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "itemTitle", "renterId", "ownerId", "startDate", "endDate", "rentalDays", "rentalFee", "depositAmount", "platformFee", "totalAmount", "depositPaid", "status", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time booking chat message between renter and owner.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "senderId", "senderName", "text", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Two-way rating and review after a completed booking.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "revieweeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roleOfReviewer": { "type": "string", "enum": ["renter", "owner"] },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "itemId", "reviewerId", "revieweeId", "roleOfReviewer", "rating", "comment", "createdAt"]
+    },
+    "DisputeReport": {
+      "title": "DisputeReport",
+      "description": "Dispute report opened during or after handover for admin resolution.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportedUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reasonType": { "type": "string", "enum": ["damage", "late_return", "missing_parts", "mismatch", "other"] },
+        "reason": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "resolutionAction": { "type": "string", "maxLength": 40 },
+        "adminNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "reporterId", "reportedUserId", "reasonType", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/public/{docId}": {
+      "schema": "PublicUserProfile",
+      "description": "Public profile document (docId = 'profile') without PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": "PrivateUserInfo",
+      "description": "Isolated private PII document (docId = 'info') readable only by owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/PublicUserProfile" },
+      "description": "Trusted admin role registry checked by isAdmin()."
+    },
+    "/items/{itemId}": {
+      "schema": "RentalItem",
+      "description": "Marketplace rental listings."
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Rental bookings between renters and item owners."
+    },
+    "/bookings/{bookingId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Real-time chat messages scoped to a booking."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Verified reviews linked to completed bookings."
+    },
+    "/reports/{reportId}": {
+      "schema": "DisputeReport",
+      "description": "Dispute reports resolved by admins."
+    }
+  }
+}

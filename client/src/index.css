@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Times New Roman", Times, "Liberation Serif", serif;
+  --font-display: "Times New Roman", Times, "Liberation Serif", serif;
+  --font-serif: "Times New Roman", Times, "Liberation Serif", serif;
+  --font-mono: "Times New Roman", Times, "Liberation Serif", serif;
+}
+
+@layer base {
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Times New Roman", Times, "Liberation Serif", serif;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: rgba(5, 150, 105, 0.18);
+    color: #064e3b;
+  }
+
+  .dark ::selection {
+    background-color: rgba(16, 185, 129, 0.28);
+    color: #ecfdf5;
+  }
+}
+
+.hero-editorial-surface {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 88% 12%, rgba(16, 185, 129, 0.11), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 8% 85%, rgba(217, 119, 6, 0.06), transparent 58%);
+}
+
+.dark .hero-editorial-surface {
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 88% 12%, rgba(16, 185, 129, 0.18), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 8% 85%, rgba(5, 150, 105, 0.1), transparent 58%);
+}
+
+.section-subtle-wash {
+  background-image: linear-gradient(180deg, rgba(250, 250, 249, 0.6) 0%, rgba(255, 255, 255, 1) 100%);
+}
+
+.dark .section-subtle-wash {
+  background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(2, 6, 23, 0.95) 100%);
+}
+
+.card-interactive {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-editorial {
+  position: relative;
+}
+
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  border-radius: 999px;
+  background-color: #059669;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .nav-link-editorial::after {
+  background-color: #34d399;
+}
+
+.nav-link-editorial:hover::after,
+.nav-link-editorial[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-interactive,
+  .nav-link-editorial::after {
+    transition: none;
+  }
+}

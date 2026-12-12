@@ -1,0 +1,265 @@
+import { LayoutGrid, Map as MapIcon, RotateCcw, Search } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import Button from '../../components/Button';
+import Input from '../../components/Input';
+import ItemGrid from '../../components/ItemGrid';
+import Pagination from '../../components/Pagination';
+import PickupMap from '../../components/PickupMap';
+import Select from '../../components/Select';
+import useDebounce from '../../hooks/useDebounce';
+import useFetch from '../../hooks/useFetch';
+import api from '../../services/api';
+import { resetFilters, setFilter, setPage } from '../../store/filtersSlice';
+import { ITEM_CATEGORY_OPTIONS } from '../../utils/constants';
+
+const SORT_OPTIONS = [
+  { value: 'newest', label: 'Mới nhất' },
+  { value: 'popular', label: 'Thuê nhiều nhất' },
+  { value: 'rating', label: 'Đánh giá cao' },
+  { value: 'price_asc', label: 'Giá thấp đến cao' },
+  { value: 'price_desc', label: 'Giá cao đến thấp' },
+];
+
+const ItemListPage = () => {
+  const filters = useSelector((state) => state.filters);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const [keywordInput, setKeywordInput] = useState(filters.q);
+  const [viewMode, setViewMode] = useState(
+    searchParams.get('view') === 'map' ? 'map' : 'grid'
+  ); // grid | map
+  const debouncedKeyword = useDebounce(keywordInput, 400);
+  const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    if (debouncedKeyword !== filters.q) {
+      dispatch(setFilter({ key: 'q', value: debouncedKeyword }));
+    }
+  }, [debouncedKeyword, filters.q, dispatch]);
+
+  useEffect(() => {
+    setKeywordInput(filters.q);
+  }, [filters.q]);
+
+  const { data, loading, error } = useFetch(
+    async (signal) => {
+      const params = {
+        sort: filters.sort || 'newest',
+        page: filters.page || 1,
+        limit: filters.limit || 12,
+      };
+      if (filters.q) params.q = filters.q;
+      if (filters.category) params.category = filters.category;
+      if (filters.location) params.location = filters.location;
+      if (filters.minPrice) params.minPrice = filters.minPrice;
+      if (filters.maxPrice) params.maxPrice = filters.maxPrice;
+      if (filters.startDate && filters.endDate) {
+        params.startDate = filters.startDate;
+        params.endDate = filters.endDate;
+      }
+
+      const res = await api.get('/items', { params, signal });
+      return res.data.data;
+    },
+    [
+      filters.q,
+      filters.category,
+      filters.location,
+      filters.minPrice,
+      filters.maxPrice,
+      filters.startDate,
+      filters.endDate,
+      filters.sort,
+      filters.page,
+      filters.limit,
+    ]
+  );
+
+  const handleFieldChange = useCallback(
+    (key, value) => {
+      dispatch(setFilter({ key, value }));
+    },
+    [dispatch]
+  );
+
+  const handleReset = useCallback(() => {
+    setKeywordInput('');
+    dispatch(resetFilters());
+    searchInputRef.current?.focus();
+  }, [dispatch]);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+            Khám phá đồ cho thuê
+          </h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Tìm kiếm theo tên, danh mục, địa điểm, khoảng giá và xem vị trí trên bản đồ
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+            <button
+              type="button"
+              onClick={() => setViewMode('grid')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                viewMode === 'grid'
+                  ? 'bg-emerald-600 text-white'
+                  : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+              Danh sách
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('map')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                viewMode === 'map'
+                  ? 'bg-emerald-600 text-white'
+                  : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+              }`}
+            >
+              <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              Bản đồ
+            </button>
+          </div>
+
+          <Button variant="outline" size="sm" onClick={handleReset}>
+            <RotateCcw className="h-4 w-4" />
+            Đặt lại bộ lọc
+          </Button>
+        </div>
+      </div>
+
+      <section
+        aria-label="Bộ lọc tìm kiếm"
+        className="mb-8 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative">
+            <Input
+              id="filter-search"
+              label="Từ khóa"
+              inputRef={searchInputRef}
+              value={keywordInput}
+              onChange={(e) => setKeywordInput(e.target.value)}
+              placeholder="Tên máy ảnh, lều, loa..."
+            />
+          </div>
+
+          <Select
+            id="filter-category"
+            label="Danh mục"
+            value={filters.category}
+            onChange={(e) => handleFieldChange('category', e.target.value)}
+            options={ITEM_CATEGORY_OPTIONS}
+          />
+
+          <Input
+            id="filter-location"
+            label="Khu vực / Địa điểm"
+            value={filters.location}
+            onChange={(e) => handleFieldChange('location', e.target.value)}
+            placeholder="TP.HCM, Hà Nội, Đà Nẵng..."
+          />
+
+          <Select
+            id="filter-sort"
+            label="Sắp xếp"
+            value={filters.sort}
+            onChange={(e) => handleFieldChange('sort', e.target.value)}
+            options={SORT_OPTIONS}
+          />
+
+          <Input
+            id="filter-min-price"
+            label="Giá tối thiểu / ngày (đ)"
+            type="number"
+            min="0"
+            value={filters.minPrice}
+            onChange={(e) => handleFieldChange('minPrice', e.target.value)}
+            placeholder="Ví dụ: 50000"
+          />
+
+          <Input
+            id="filter-max-price"
+            label="Giá tối đa / ngày (đ)"
+            type="number"
+            min="0"
+            value={filters.maxPrice}
+            onChange={(e) => handleFieldChange('maxPrice', e.target.value)}
+            placeholder="Ví dụ: 300000"
+          />
+
+          <Input
+            id="filter-start-date"
+            label="Còn trống từ ngày"
+            type="date"
+            value={filters.startDate}
+            onChange={(e) => handleFieldChange('startDate', e.target.value)}
+          />
+
+          <Input
+            id="filter-end-date"
+            label="Đến ngày"
+            type="date"
+            min={filters.startDate || undefined}
+            value={filters.endDate}
+            onChange={(e) => handleFieldChange('endDate', e.target.value)}
+          />
+        </div>
+      </section>
+
+      {error && (
+        <div className="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+          {error}
+        </div>
+      )}
+
+      <div className="mb-4 flex items-center justify-between text-sm text-slate-600 dark:text-slate-400">
+        <span className="inline-flex items-center gap-1.5">
+          <Search className="h-4 w-4" aria-hidden="true" />
+          Tìm thấy{' '}
+          <strong className="font-semibold text-slate-900 tabular-nums dark:text-white">
+            {data?.pagination?.total ?? 0}
+          </strong>{' '}
+          món đồ phù hợp
+        </span>
+      </div>
+
+      {viewMode === 'map' ? (
+        <div className="mb-6">
+          <PickupMap
+            items={data?.items || []}
+            heightClass="h-[460px]"
+            onSelectItem={(selected) => navigate(`/items/${selected._id}`)}
+          />
+        </div>
+      ) : (
+        <ItemGrid
+          items={data?.items || []}
+          loading={loading}
+          emptyAction={
+            <Button variant="outline" size="sm" onClick={handleReset}>
+              Xóa bộ lọc hiện tại
+            </Button>
+          }
+        />
+      )}
+
+      <Pagination
+        page={data?.pagination?.page || filters.page}
+        totalPages={data?.pagination?.totalPages || 1}
+        onPageChange={(nextPage) => dispatch(setPage(nextPage))}
+      />
+    </div>
+  );
+};
+
+export default ItemListPage;

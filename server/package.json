@@ -1,0 +1,22 @@
+{
+  "name": "p2p-rental-server",
+  "version": "1.0.0",
+  "description": "Backend REST API cho nền tảng cho thuê đồ giữa cá nhân (P2P Rental)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-validator": "^7.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.12.1",
+    "multer": "^2.1.1"
+  }
+}
