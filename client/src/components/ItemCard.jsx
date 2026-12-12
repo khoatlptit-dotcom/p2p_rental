@@ -1,5 +1,5 @@
 import { ArrowRight, MapPin, Package } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CATEGORY_LABELS } from '../utils/constants';
 import { resolveAssetUrl } from '../utils/dateHelpers';
@@ -8,11 +8,56 @@ import RatingStars from './RatingStars';
 
 const ItemCard = ({ item }) => {
   const [imgError, setImgError] = useState(false);
+  const cardRef = useRef(null);
+  const rafRef = useRef(0);
   const firstImage = item?.images?.[0] ? resolveAssetUrl(item.images[0]) : '';
   const owner = item?.ownerId;
 
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleMouseMove = (e) => {
+    const el = cardRef.current;
+    if (!el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const relX = (e.clientX - rect.left) / rect.width;
+    const relY = (e.clientY - rect.top) / rect.height;
+    const tiltX = (0.5 - relY) * 4.2;
+    const tiltY = (relX - 0.5) * 4.2;
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      el.setAttribute('data-hovering', 'true');
+      el.style.setProperty('--lg-x', `${(relX * 100).toFixed(1)}%`);
+      el.style.setProperty('--lg-y', `${(relY * 100).toFixed(1)}%`);
+      el.style.setProperty('--lg-rx', `${tiltX.toFixed(2)}deg`);
+      el.style.setProperty('--lg-ry', `${tiltY.toFixed(2)}deg`);
+    });
+  };
+
+  const handleMouseLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    el.removeAttribute('data-hovering');
+    el.style.setProperty('--lg-rx', '0deg');
+    el.style.setProperty('--lg-ry', '0deg');
+  };
+
   return (
-    <article className="liquid-glass card-interactive group flex flex-col overflow-hidden rounded-2xl hover:-translate-y-1 hover:border-emerald-500/55 dark:hover:border-emerald-400/45">
+    <article
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="liquid-glass liquid-glass-item group flex flex-col overflow-hidden rounded-2xl"
+    >
       <Link
         to={`/items/${item._id}`}
         className="relative m-2 mb-0 block aspect-[4/3] overflow-hidden rounded-xl bg-stone-100/80 dark:bg-slate-800/80"
@@ -24,15 +69,15 @@ const ItemCard = ({ item }) => {
               alt={item.title}
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
-              className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.05]"
+              className="liquid-glass-item-media h-full w-full object-cover"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/50 via-slate-950/15 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/55 via-slate-950/15 to-transparent opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
             />
-            <span className="liquid-glass-media-plate pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-white opacity-0 transition-all duration-200 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100">
+            <span className="liquid-glass-media-plate pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-white opacity-0 transition-all duration-400 ease-out translate-y-2 group-hover:translate-y-0 group-hover:opacity-100">
               Xem chi tiết
-              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
             </span>
           </>
         ) : (
