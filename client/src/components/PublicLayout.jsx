@@ -4,7 +4,7 @@ import Header from './Header';
 import Toast from './Toast';
 
 const PublicLayout = () => (
-  <div className="flex min-h-screen flex-col bg-stone-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <div className="ambient-page-canvas flex min-h-screen flex-col text-slate-900 dark:text-slate-100">
     <Header />
     <Toast />
     <main className="flex-1">

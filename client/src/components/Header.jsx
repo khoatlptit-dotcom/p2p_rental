@@ -26,7 +26,7 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md shadow-2xs dark:border-slate-800/80 dark:bg-slate-950/90">
+    <header className="liquid-glass-nav sticky top-0 z-40">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6">
         <Link
           to="/"
@@ -68,7 +68,7 @@ const Header = () => {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Chuyển giao diện sáng' : 'Chuyển giao diện tối'}
-            className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+            className="liquid-glass-subtle rounded-xl p-2 text-slate-700 transition-all duration-150 hover:border-emerald-500/50 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-emerald-300 cursor-pointer"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -89,7 +89,7 @@ const Header = () => {
             <div className="flex items-center gap-2">
               <Link
                 to="/login"
-                className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-300 dark:hover:text-white"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-white/50 hover:text-slate-950 whitespace-nowrap shrink-0 dark:text-slate-200 dark:hover:bg-slate-800/60 dark:hover:text-white"
               >
                 Đăng nhập
               </Link>
@@ -105,7 +105,7 @@ const Header = () => {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Chuyển giao diện sáng' : 'Chuyển giao diện tối'}
-            className="rounded-lg border border-slate-200 p-2 text-slate-600 dark:border-slate-800 dark:text-slate-300 cursor-pointer"
+            className="liquid-glass-subtle rounded-xl p-2 text-slate-700 dark:text-slate-200 cursor-pointer"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -114,7 +114,7 @@ const Header = () => {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label="Mở menu điều hướng"
-            className="rounded-lg border border-slate-200 p-2 text-slate-700 dark:border-slate-800 dark:text-slate-200 cursor-pointer"
+            className="liquid-glass-subtle rounded-xl p-2 text-slate-700 dark:text-slate-200 cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -122,7 +122,7 @@ const Header = () => {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden dark:border-slate-800 dark:bg-slate-950">
+        <div className="liquid-glass-strong border-t border-white/60 px-4 py-4 md:hidden dark:border-white/10">
           <nav aria-label="Menu di động" className="flex flex-col gap-3">
             <NavLink to="/" end className={navLinkClass} onClick={() => setMobileMenuOpen(false)}>
               Trang chủ

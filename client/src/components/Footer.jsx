@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 const Footer = () => (
-  <footer className="border-t border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-950">
+  <footer className="liquid-glass-nav border-b-0 border-t border-white/70 dark:border-white/10">
     <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6">
       <div>
         <p className="font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -21,7 +21,7 @@ const Footer = () => (
         <Link to="/bookings" className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400">
           Quản lý đơn
         </Link>
-        <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+        <span className="text-slate-400 dark:text-slate-600" aria-hidden="true">·</span>
         <span className="text-slate-500 dark:text-slate-400">© {new Date().getFullYear()} P2P Rental</span>
       </div>
     </div>

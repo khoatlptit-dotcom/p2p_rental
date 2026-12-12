@@ -79,7 +79,7 @@ const RegisterPage = () => {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <div className="liquid-glass-strong rounded-2xl p-6 sm:p-8">
         <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
           Đăng ký tài khoản
         </h1>
@@ -88,7 +88,7 @@ const RegisterPage = () => {
         </p>
 
         {serverError && (
-          <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+          <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50/90 px-3.5 py-2.5 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
             {serverError}
           </div>
         )}
@@ -98,7 +98,7 @@ const RegisterPage = () => {
             type="button"
             disabled={loading}
             onClick={handleGoogleSignUp}
-            className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-xs transition-colors hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            className="liquid-glass-subtle liquid-sheen flex w-full items-center justify-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 transition-all duration-150 hover:-translate-y-px hover:border-emerald-500/50 disabled:opacity-60 dark:text-slate-100 cursor-pointer"
           >
             <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
