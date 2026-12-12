@@ -89,7 +89,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 2000000,
     location: 'Quận 3, TP.HCM',
     status: 'approved',
-    images: ['/uploads/seed/camera.jpg'],
+    images: ['/uploads/seed/gimbal.jpg'],
   },
   {
     ownerIndex: 2,
@@ -111,7 +111,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 700000,
     location: 'Cầu Giấy, Hà Nội',
     status: 'approved',
-    images: ['/uploads/seed/camping.jpg'],
+    images: ['/uploads/seed/camping-table.jpg'],
   },
   {
     ownerIndex: 2,
@@ -144,7 +144,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 2000000,
     location: 'Quận 7, TP.HCM',
     status: 'approved',
-    images: ['/uploads/seed/speaker.jpg'],
+    images: ['/uploads/seed/projector.jpg'],
   },
   {
     ownerIndex: 4,
@@ -166,7 +166,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 2500000,
     location: 'Hải Châu, Đà Nẵng',
     status: 'approved',
-    images: ['/uploads/seed/camping.jpg'],
+    images: ['/uploads/seed/sup.jpg'],
   },
   {
     ownerIndex: 5,
@@ -188,7 +188,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 3500000,
     location: 'Bình Thạnh, TP.HCM',
     status: 'approved',
-    images: ['/uploads/seed/camera.jpg'],
+    images: ['/uploads/seed/gopro.jpg'],
   },
   {
     ownerIndex: 1,
@@ -199,7 +199,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 4000000,
     location: 'Quận 3, TP.HCM',
     status: 'approved',
-    images: ['/uploads/seed/guitar.jpg'],
+    images: ['/uploads/seed/piano.jpg'],
   },
   {
     ownerIndex: 2,
@@ -210,7 +210,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 900000,
     location: 'Cầu Giấy, Hà Nội',
     status: 'approved',
-    images: ['/uploads/seed/luggage.jpg'],
+    images: ['/uploads/seed/carryon.jpg'],
   },
   {
     ownerIndex: 3,
@@ -221,7 +221,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 1400000,
     location: 'Quận 7, TP.HCM',
     status: 'approved',
-    images: ['/uploads/seed/diy.jpg'],
+    images: ['/uploads/seed/impact-driver.jpg'],
   },
   {
     ownerIndex: 4,
@@ -232,7 +232,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 1200000,
     location: 'Hải Châu, Đà Nẵng',
     status: 'approved',
-    images: ['/uploads/seed/camping.jpg'],
+    images: ['/uploads/seed/tennis.jpg'],
   },
   {
     ownerIndex: 5,
@@ -243,7 +243,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 3500000,
     location: 'Bình Thạnh, TP.HCM',
     status: 'approved',
-    images: ['/uploads/seed/speaker.jpg'],
+    images: ['/uploads/seed/switch.jpg'],
   },
   {
     ownerIndex: 1,
@@ -254,7 +254,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 1800000,
     location: 'Quận 3, TP.HCM',
     status: 'approved',
-    images: ['/uploads/seed/camera.jpg'],
+    images: ['/uploads/seed/studio-light.jpg'],
   },
   {
     ownerIndex: 3,
@@ -265,7 +265,7 @@ export const ITEM_TEMPLATES = [
     depositAmount: 800000,
     location: 'Quận 7, TP.HCM',
     status: 'pending',
-    images: ['/uploads/seed/diy.jpg'],
+    images: ['/uploads/seed/ladder.jpg'],
   },
   {
     ownerIndex: 4,

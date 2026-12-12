@@ -128,7 +128,7 @@
       "depositAmount": 2000000,
       "location": "Quận 3, TP.HCM",
       "images": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/gimbal.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -168,7 +168,7 @@
       "depositAmount": 700000,
       "location": "Cầu Giấy, Hà Nội",
       "images": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/camping-table.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -228,7 +228,7 @@
       "depositAmount": 2000000,
       "location": "Quận 7, TP.HCM",
       "images": [
-        "/uploads/seed/speaker.jpg"
+        "/uploads/seed/projector.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -268,7 +268,7 @@
       "depositAmount": 2500000,
       "location": "Hải Châu, Đà Nẵng",
       "images": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/sup.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -308,7 +308,7 @@
       "depositAmount": 3500000,
       "location": "Bình Thạnh, TP.HCM",
       "images": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/gopro.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -328,7 +328,7 @@
       "depositAmount": 4000000,
       "location": "Quận 3, TP.HCM",
       "images": [
-        "/uploads/seed/guitar.jpg"
+        "/uploads/seed/piano.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -348,7 +348,7 @@
       "depositAmount": 900000,
       "location": "Cầu Giấy, Hà Nội",
       "images": [
-        "/uploads/seed/luggage.jpg"
+        "/uploads/seed/carryon.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -368,7 +368,7 @@
       "depositAmount": 1400000,
       "location": "Quận 7, TP.HCM",
       "images": [
-        "/uploads/seed/diy.jpg"
+        "/uploads/seed/impact-driver.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -388,7 +388,7 @@
       "depositAmount": 1200000,
       "location": "Hải Châu, Đà Nẵng",
       "images": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/tennis.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -408,7 +408,7 @@
       "depositAmount": 3500000,
       "location": "Bình Thạnh, TP.HCM",
       "images": [
-        "/uploads/seed/speaker.jpg"
+        "/uploads/seed/switch.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -428,7 +428,7 @@
       "depositAmount": 1800000,
       "location": "Quận 3, TP.HCM",
       "images": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/studio-light.jpg"
       ],
       "status": "approved",
       "adminNote": "",
@@ -448,7 +448,7 @@
       "depositAmount": 800000,
       "location": "Quận 7, TP.HCM",
       "images": [
-        "/uploads/seed/diy.jpg"
+        "/uploads/seed/ladder.jpg"
       ],
       "status": "pending",
       "adminNote": "",
@@ -577,10 +577,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/gimbal.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/gimbal.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -639,10 +639,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/camping-table.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/camping-table.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -732,10 +732,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/speaker.jpg"
+        "/uploads/seed/projector.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/speaker.jpg"
+        "/uploads/seed/projector.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -794,10 +794,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/sup.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/sup.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -856,10 +856,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/gopro.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/gopro.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -887,10 +887,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/guitar.jpg"
+        "/uploads/seed/piano.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/guitar.jpg"
+        "/uploads/seed/piano.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -918,10 +918,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/luggage.jpg"
+        "/uploads/seed/carryon.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/luggage.jpg"
+        "/uploads/seed/carryon.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -949,10 +949,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/diy.jpg"
+        "/uploads/seed/impact-driver.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/diy.jpg"
+        "/uploads/seed/impact-driver.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -980,10 +980,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/tennis.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/tennis.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -1011,10 +1011,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/speaker.jpg"
+        "/uploads/seed/switch.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/speaker.jpg"
+        "/uploads/seed/switch.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -1042,10 +1042,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/studio-light.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/studio-light.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -1104,10 +1104,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/gimbal.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/camera.jpg"
+        "/uploads/seed/gimbal.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -1166,10 +1166,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/camping-table.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/camping.jpg"
+        "/uploads/seed/camping-table.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,
@@ -1259,10 +1259,10 @@
       "note": "Chuyến đi cuối tuần, sẽ bảo quản đồ cẩn thận.",
       "cancelReason": "",
       "handoverImages": [
-        "/uploads/seed/speaker.jpg"
+        "/uploads/seed/projector.jpg"
       ],
       "returnImages": [
-        "/uploads/seed/speaker.jpg"
+        "/uploads/seed/projector.jpg"
       ],
       "ownerConfirmedHandover": true,
       "renterConfirmedHandover": true,

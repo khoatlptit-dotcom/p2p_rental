@@ -425,23 +425,23 @@ const createPreviewDatabase = () => {
 
   const templates = [
     { ownerIndex: 1, title: 'Máy ảnh Sony Alpha A7 III + Lens 28-70mm', description: 'Máy ảnh full-frame quay 4K sắc nét, kèm 2 pin zin, sạc đôi, thẻ nhớ 128GB và túi chống sốc. Phù hợp chụp kỷ yếu, sự kiện và du lịch.', category: 'camera', pricePerDay: 350000, depositAmount: 5000000, location: 'Quận 3, TP.HCM', status: 'approved', images: ['/uploads/seed/camera.jpg'] },
-    { ownerIndex: 1, title: 'Gimbal chống rung DJI RS 3 Mini', description: 'Gimbal gọn nhẹ chịu tải 2kg, pin dùng liên tục 10 giờ, hỗ trợ quay dọc TikTok/Reels mượt mà.', category: 'camera', pricePerDay: 180000, depositAmount: 2000000, location: 'Quận 3, TP.HCM', status: 'approved', images: ['/uploads/seed/camera.jpg'] },
+    { ownerIndex: 1, title: 'Gimbal chống rung DJI RS 3 Mini', description: 'Gimbal gọn nhẹ chịu tải 2kg, pin dùng liên tục 10 giờ, hỗ trợ quay dọc TikTok/Reels mượt mà.', category: 'camera', pricePerDay: 180000, depositAmount: 2000000, location: 'Quận 3, TP.HCM', status: 'approved', images: ['/uploads/seed/gimbal.jpg'] },
     { ownerIndex: 2, title: 'Lều cắm trại Naturehike 4 người chống mưa', description: 'Lều 2 lớp khung nhôm siêu nhẹ, chống thấm PU3000mm, dựng nhanh trong 5 phút. Kèm 1 tấm bạt lót và đèn lều.', category: 'camping', pricePerDay: 150000, depositAmount: 1000000, location: 'Cầu Giấy, Hà Nội', status: 'approved', images: ['/uploads/seed/camping.jpg'] },
-    { ownerIndex: 2, title: 'Bộ bàn ghế gấp gọn dã ngoại + Bếp ga mini', description: 'Combo gồm 1 bàn nhôm cuộn, 4 ghế xếp tựa lưng cao và bếp ga mini kèm hộp đựng gọn nhẹ để cốp ô tô hoặc chở xe máy.', category: 'camping', pricePerDay: 120000, depositAmount: 700000, location: 'Cầu Giấy, Hà Nội', status: 'approved', images: ['/uploads/seed/camping.jpg'] },
+    { ownerIndex: 2, title: 'Bộ bàn ghế gấp gọn dã ngoại + Bếp ga mini', description: 'Combo gồm 1 bàn nhôm cuộn, 4 ghế xếp tựa lưng cao và bếp ga mini kèm hộp đựng gọn nhẹ để cốp ô tô hoặc chở xe máy.', category: 'camping', pricePerDay: 120000, depositAmount: 700000, location: 'Cầu Giấy, Hà Nội', status: 'approved', images: ['/uploads/seed/camping-table.jpg'] },
     { ownerIndex: 2, title: 'Đàn Guitar Acoustic Yamaha FG800 kèm bao da', description: 'Âm thanh vang ấm, action thấp dễ bấm, tặng kèm capo, phím gảy và máy lên dây điện tử.', category: 'music', pricePerDay: 90000, depositAmount: 1200000, location: 'Cầu Giấy, Hà Nội', status: 'approved', images: ['/uploads/seed/guitar.jpg'] },
     { ownerIndex: 3, title: 'Máy khoan búa pin DeWalt 20V + Bộ 37 mũi khoan', description: 'Khoan tường bê tông, gỗ, sắt mạnh mẽ, đi kèm 2 pin 20V 5.0Ah, sạc nhanh và hộp 37 mũi khoan vít đa năng.', category: 'diy', pricePerDay: 110000, depositAmount: 1500000, location: 'Quận 7, TP.HCM', status: 'approved', images: ['/uploads/seed/diy.jpg'] },
-    { ownerIndex: 3, title: 'Máy chiếu mini Wanbo T6 Max Full HD', description: 'Máy chiếu Android TV tích hợp loa kép, độ phân giải 1080p sắc nét, thích hợp xem phim tại nhà hoặc họp nhóm.', category: 'electronics', pricePerDay: 160000, depositAmount: 2000000, location: 'Quận 7, TP.HCM', status: 'approved', images: ['/uploads/seed/speaker.jpg'] },
+    { ownerIndex: 3, title: 'Máy chiếu mini Wanbo T6 Max Full HD', description: 'Máy chiếu Android TV tích hợp loa kép, độ phân giải 1080p sắc nét, thích hợp xem phim tại nhà hoặc họp nhóm.', category: 'electronics', pricePerDay: 160000, depositAmount: 2000000, location: 'Quận 7, TP.HCM', status: 'approved', images: ['/uploads/seed/projector.jpg'] },
     { ownerIndex: 4, title: 'Vali kéo Samsonite size 28 inch khóa TSA', description: 'Vali nhựa dẻo PC siêu bền, bánh xe xoay 360 độ êm ái, phù hợp chuyến đi 7-14 ngày hoặc du học.', category: 'luggage', pricePerDay: 85000, depositAmount: 1200000, location: 'Hải Châu, Đà Nẵng', status: 'approved', images: ['/uploads/seed/luggage.jpg'] },
-    { ownerIndex: 4, title: 'Ván chèo SUP bơm hơi kèm mái chèo & áo phao', description: 'Ván SUP 2 lớp chịu tải 150kg, kèm bơm tay 2 chiều có đồng hồ áp suất, túi chống nước điện thoại và 2 áo phao.', category: 'sports', pricePerDay: 220000, depositAmount: 2500000, location: 'Hải Châu, Đà Nẵng', status: 'approved', images: ['/uploads/seed/camping.jpg'] },
+    { ownerIndex: 4, title: 'Ván chèo SUP bơm hơi kèm mái chèo & áo phao', description: 'Ván SUP 2 lớp chịu tải 150kg, kèm bơm tay 2 chiều có đồng hồ áp suất, túi chống nước điện thoại và 2 áo phao.', category: 'sports', pricePerDay: 220000, depositAmount: 2500000, location: 'Hải Châu, Đà Nẵng', status: 'approved', images: ['/uploads/seed/sup.jpg'] },
     { ownerIndex: 5, title: 'Loa kéo Bluetooth JBL PartyBox + 2 Micro không dây', description: 'Công suất 160W âm bass uy lực, pin 12 tiếng, kèm 2 micro không dây hát karaoke tiệc ngoài trời.', category: 'electronics', pricePerDay: 280000, depositAmount: 3000000, location: 'Bình Thạnh, TP.HCM', status: 'approved', images: ['/uploads/seed/speaker.jpg'] },
-    { ownerIndex: 5, title: 'Action Cam GoPro Hero 12 Black + Gậy 3-way', description: 'Quay 5.3K chống nước 10m không cần vỏ, chống rung HyperSmooth 6.0, kèm 3 pin Enduro và bộ ngàm gắn mũ bảo hiểm.', category: 'camera', pricePerDay: 240000, depositAmount: 3500000, location: 'Bình Thạnh, TP.HCM', status: 'approved', images: ['/uploads/seed/camera.jpg'] },
-    { ownerIndex: 1, title: 'Đàn Piano điện Casio PX-S1100 mỏng nhẹ', description: '88 phím nặng chuẩn piano cơ, tích hợp Bluetooth Audio, kèm chân đàn chữ X, pedal sustain và ghế ngồi.', category: 'music', pricePerDay: 260000, depositAmount: 4000000, location: 'Quận 3, TP.HCM', status: 'approved', images: ['/uploads/seed/guitar.jpg'] },
-    { ownerIndex: 2, title: 'Vali cabin xách tay 20 inch chống trầy xước', description: 'Thiết kế gọn nhẹ chuẩn hành lý xách tay các hãng hàng không nội địa và quốc tế, có khóa số TSA an toàn.', category: 'luggage', pricePerDay: 75000, depositAmount: 900000, location: 'Cầu Giấy, Hà Nội', status: 'approved', images: ['/uploads/seed/luggage.jpg'] },
-    { ownerIndex: 3, title: 'Bộ máy vặn vít & siết bulong pin không chổi than', description: 'Phù hợp lắp đặt nội thất, sửa chữa xe máy và đồ gia dụng tại nhà, kèm hộp mũi vít đầy đủ kích cỡ.', category: 'diy', pricePerDay: 130000, depositAmount: 1400000, location: 'Quận 7, TP.HCM', status: 'approved', images: ['/uploads/seed/diy.jpg'] },
-    { ownerIndex: 4, title: 'Bộ vợt Tennis Wilson Pro Staff + 1 hộp bóng mới', description: 'Trọng lượng 290g cân bằng tốt cho người chơi phong trào, lưới mới đan lực 24kg, tặng kèm quấn cán mới.', category: 'sports', pricePerDay: 95000, depositAmount: 1200000, location: 'Hải Châu, Đà Nẵng', status: 'approved', images: ['/uploads/seed/camping.jpg'] },
-    { ownerIndex: 5, title: 'Máy chơi game Nintendo Switch OLED + 4 tay Joy-Con', description: 'Kèm 5 game tiệc tùng: Mario Kart 8, Overcooked, Super Smash Bros, FIFA và túi đựng chống sốc.', category: 'electronics', pricePerDay: 190000, depositAmount: 3500000, location: 'Bình Thạnh, TP.HCM', status: 'approved', images: ['/uploads/seed/speaker.jpg'] },
-    { ownerIndex: 1, title: 'Bộ đèn Studio Godox SL60W + Softbox bát giác 80cm', description: 'Phù hợp quay review sản phẩm, chụp lookbook tại nhà, kèm chân đèn cao 2.2m chắc chắn.', category: 'camera', pricePerDay: 170000, depositAmount: 1800000, location: 'Quận 3, TP.HCM', status: 'approved', images: ['/uploads/seed/camera.jpg'] },
-    { ownerIndex: 3, title: 'Thang nhôm rút chữ A cao 3.8m khóa tự động', description: 'Thang nhôm dày chịu tải 150kg, gấp gọn chỉ 85cm dễ mang lên thang máy chung cư để sửa điện, lắp rèm.', category: 'other', pricePerDay: 80000, depositAmount: 800000, location: 'Quận 7, TP.HCM', status: 'pending', images: ['/uploads/seed/diy.jpg'] },
+    { ownerIndex: 5, title: 'Action Cam GoPro Hero 12 Black + Gậy 3-way', description: 'Quay 5.3K chống nước 10m không cần vỏ, chống rung HyperSmooth 6.0, kèm 3 pin Enduro và bộ ngàm gắn mũ bảo hiểm.', category: 'camera', pricePerDay: 240000, depositAmount: 3500000, location: 'Bình Thạnh, TP.HCM', status: 'approved', images: ['/uploads/seed/gopro.jpg'] },
+    { ownerIndex: 1, title: 'Đàn Piano điện Casio PX-S1100 mỏng nhẹ', description: '88 phím nặng chuẩn piano cơ, tích hợp Bluetooth Audio, kèm chân đàn chữ X, pedal sustain và ghế ngồi.', category: 'music', pricePerDay: 260000, depositAmount: 4000000, location: 'Quận 3, TP.HCM', status: 'approved', images: ['/uploads/seed/piano.jpg'] },
+    { ownerIndex: 2, title: 'Vali cabin xách tay 20 inch chống trầy xước', description: 'Thiết kế gọn nhẹ chuẩn hành lý xách tay các hãng hàng không nội địa và quốc tế, có khóa số TSA an toàn.', category: 'luggage', pricePerDay: 75000, depositAmount: 900000, location: 'Cầu Giấy, Hà Nội', status: 'approved', images: ['/uploads/seed/carryon.jpg'] },
+    { ownerIndex: 3, title: 'Bộ máy vặn vít & siết bulong pin không chổi than', description: 'Phù hợp lắp đặt nội thất, sửa chữa xe máy và đồ gia dụng tại nhà, kèm hộp mũi vít đầy đủ kích cỡ.', category: 'diy', pricePerDay: 130000, depositAmount: 1400000, location: 'Quận 7, TP.HCM', status: 'approved', images: ['/uploads/seed/impact-driver.jpg'] },
+    { ownerIndex: 4, title: 'Bộ vợt Tennis Wilson Pro Staff + 1 hộp bóng mới', description: 'Trọng lượng 290g cân bằng tốt cho người chơi phong trào, lưới mới đan lực 24kg, tặng kèm quấn cán mới.', category: 'sports', pricePerDay: 95000, depositAmount: 1200000, location: 'Hải Châu, Đà Nẵng', status: 'approved', images: ['/uploads/seed/tennis.jpg'] },
+    { ownerIndex: 5, title: 'Máy chơi game Nintendo Switch OLED + 4 tay Joy-Con', description: 'Kèm 5 game tiệc tùng: Mario Kart 8, Overcooked, Super Smash Bros, FIFA và túi đựng chống sốc.', category: 'electronics', pricePerDay: 190000, depositAmount: 3500000, location: 'Bình Thạnh, TP.HCM', status: 'approved', images: ['/uploads/seed/switch.jpg'] },
+    { ownerIndex: 1, title: 'Bộ đèn Studio Godox SL60W + Softbox bát giác 80cm', description: 'Phù hợp quay review sản phẩm, chụp lookbook tại nhà, kèm chân đèn cao 2.2m chắc chắn.', category: 'camera', pricePerDay: 170000, depositAmount: 1800000, location: 'Quận 3, TP.HCM', status: 'approved', images: ['/uploads/seed/studio-light.jpg'] },
+    { ownerIndex: 3, title: 'Thang nhôm rút chữ A cao 3.8m khóa tự động', description: 'Thang nhôm dày chịu tải 150kg, gấp gọn chỉ 85cm dễ mang lên thang máy chung cư để sửa điện, lắp rèm.', category: 'other', pricePerDay: 80000, depositAmount: 800000, location: 'Quận 7, TP.HCM', status: 'pending', images: ['/uploads/seed/ladder.jpg'] },
     { ownerIndex: 4, title: 'Túi ngủ mùa đông Naturehike -5 độ C siêu nhẹ', description: 'Ruột bông giữ nhiệt tốt cho chuyến săn mây Tà Xùa, Đà Lạt, có thể ghép đôi 2 túi thành túi đôi.', category: 'camping', pricePerDay: 70000, depositAmount: 500000, location: 'Hải Châu, Đà Nẵng', status: 'pending', images: ['/uploads/seed/camping.jpg'] },
     { ownerIndex: 5, title: 'Micro thu âm không dây DJI Mic 2 (2 phát 1 thu)', description: 'Lọc ồn thông minh, thu âm nội bộ 32-bit float chống rè, tương thích cả máy ảnh và điện thoại.', category: 'other', pricePerDay: 185000, depositAmount: 2500000, location: 'Bình Thạnh, TP.HCM', status: 'draft', images: ['/uploads/seed/speaker.jpg'] },
   ];
@@ -708,6 +708,51 @@ const loadOrCreateDatabase = () => {
             ).length;
           }
         };
+        const SEED_IMAGE_UPGRADES: Record<string, string> = {
+          'Gimbal chống rung DJI RS 3 Mini': '/uploads/seed/gimbal.jpg',
+          'Bộ bàn ghế gấp gọn dã ngoại + Bếp ga mini': '/uploads/seed/camping-table.jpg',
+          'Máy chiếu mini Wanbo T6 Max Full HD': '/uploads/seed/projector.jpg',
+          'Ván chèo SUP bơm hơi kèm mái chèo & áo phao': '/uploads/seed/sup.jpg',
+          'Đàn Piano điện Casio PX-S1100 mỏng nhẹ': '/uploads/seed/piano.jpg',
+          'Máy chơi game Nintendo Switch OLED + 4 tay Joy-Con': '/uploads/seed/switch.jpg',
+          'Action Cam GoPro Hero 12 Black + Gậy 3-way': '/uploads/seed/gopro.jpg',
+          'Vali cabin xách tay 20 inch chống trầy xước': '/uploads/seed/carryon.jpg',
+          'Bộ máy vặn vít & siết bulong pin không chổi than': '/uploads/seed/impact-driver.jpg',
+          'Bộ vợt Tennis Wilson Pro Staff + 1 hộp bóng mới': '/uploads/seed/tennis.jpg',
+          'Bộ đèn Studio Godox SL60W + Softbox bát giác 80cm': '/uploads/seed/studio-light.jpg',
+          'Thang nhôm rút chữ A cao 3.8m khóa tự động': '/uploads/seed/ladder.jpg',
+        };
+        const upgradedItemIds = new Map<string, string>();
+        for (const item of dbState.items) {
+          const targetImg = SEED_IMAGE_UPGRADES[item.title];
+          if (
+            targetImg &&
+            item.images.length === 1 &&
+            item.images[0].startsWith('/uploads/seed/') &&
+            item.images[0] !== targetImg
+          ) {
+            item.images = [targetImg];
+            upgradedItemIds.set(item._id, targetImg);
+          }
+        }
+        if (upgradedItemIds.size > 0) {
+          for (const booking of dbState.bookings) {
+            const targetImg = upgradedItemIds.get(booking.itemId);
+            if (!targetImg) continue;
+            if (
+              booking.handoverImages.length === 1 &&
+              booking.handoverImages[0].startsWith('/uploads/seed/')
+            ) {
+              booking.handoverImages = [targetImg];
+            }
+            if (
+              booking.returnImages.length === 1 &&
+              booking.returnImages[0].startsWith('/uploads/seed/')
+            ) {
+              booking.returnImages = [targetImg];
+            }
+          }
+        }
         dbState.syncStats();
         return dbState;
       }
