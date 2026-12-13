@@ -1,8 +1,9 @@
-import { LayoutGrid, Map as MapIcon, RotateCcw, Search } from 'lucide-react';
+import { Compass, LayoutGrid, Map as MapIcon, RotateCcw, Search } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Button from '../../components/Button';
+import HexBadge from '../../components/HexBadge';
 import Input from '../../components/Input';
 import ItemGrid from '../../components/ItemGrid';
 import Pagination from '../../components/Pagination';
@@ -30,7 +31,7 @@ const ItemListPage = () => {
   const [keywordInput, setKeywordInput] = useState(filters.q);
   const [viewMode, setViewMode] = useState(
     searchParams.get('view') === 'map' ? 'map' : 'grid'
-  ); // grid | map
+  );
   const debouncedKeyword = useDebounce(keywordInput, 400);
   const searchInputRef = useRef(null);
 
@@ -93,24 +94,33 @@ const ItemListPage = () => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-            Khám phá đồ cho thuê
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Tìm kiếm theo tên, danh mục, địa điểm, khoảng giá và xem vị trí trên bản đồ
-          </p>
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <HexBadge className="h-14 w-12">
+            <Compass className="h-5 w-5" aria-hidden="true" />
+          </HexBadge>
+          <div>
+            <p className="console-pale text-xs font-black uppercase tracking-[0.18em]">
+              P2P RENTAL · CATALOG
+            </p>
+            <h1 className="console-title font-display text-2xl font-black sm:text-3xl">
+              Khám phá đồ cho thuê
+            </h1>
+            <p className="console-sub mt-0.5 text-sm font-medium">
+              Tìm kiếm theo tên, danh mục, địa điểm, khoảng giá và xem vị trí trên bản đồ
+            </p>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="liquid-glass-subtle inline-flex rounded-xl p-1">
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="console-seg">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'liquid-btn-primary text-white'
-                  : 'text-slate-600 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-slate-800/60'
+                  ? 'console-seg-btn console-seg-btn-active'
+                  : 'console-seg-btn'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
@@ -119,10 +129,10 @@ const ItemListPage = () => {
             <button
               type="button"
               onClick={() => setViewMode('map')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs cursor-pointer ${
                 viewMode === 'map'
-                  ? 'liquid-btn-primary text-white'
-                  : 'text-slate-600 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-slate-800/60'
+                  ? 'console-seg-btn console-seg-btn-active'
+                  : 'console-seg-btn'
               }`}
             >
               <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -139,7 +149,7 @@ const ItemListPage = () => {
 
       <section
         aria-label="Bộ lọc tìm kiếm"
-        className="liquid-glass mb-8 rounded-2xl p-5"
+        className="console-card mb-8 rounded-[26px] p-5 sm:p-6"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative">
@@ -217,20 +227,20 @@ const ItemListPage = () => {
       </section>
 
       {error && (
-        <div className="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+        <div className="console-card mb-6 rounded-2xl border-rose-300 px-4 py-3 text-sm font-bold text-rose-700">
           {error}
         </div>
       )}
 
-      <div className="mb-4 flex items-center justify-between text-sm text-slate-600 dark:text-slate-400">
-        <span className="inline-flex items-center gap-1.5">
+      <div className="mb-5 flex items-center justify-between">
+        <div className="console-topnav-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-[var(--ink)]">
           <Search className="h-4 w-4" aria-hidden="true" />
-          Tìm thấy{' '}
-          <strong className="font-semibold text-slate-900 tabular-nums dark:text-white">
+          <span>Tìm thấy</span>
+          <span className="console-pill px-2.5 py-0.5 text-xs tabular-nums">
             {data?.pagination?.total ?? 0}
-          </strong>{' '}
-          món đồ phù hợp
-        </span>
+          </span>
+          <span>món đồ phù hợp</span>
+        </div>
       </div>
 
       {viewMode === 'map' ? (

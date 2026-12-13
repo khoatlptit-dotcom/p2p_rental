@@ -1,4 +1,6 @@
+import { BarChart3, CheckCircle2, Clock, ShieldAlert, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import HexBadge from '../../components/HexBadge';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import RatingStars from '../../components/RatingStars';
 import useAuth from '../../hooks/useAuth';
@@ -24,7 +26,7 @@ const AdminDashboardPage = () => {
 
   if (error) {
     return (
-      <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+      <div className="console-card rounded-2xl border-rose-300 px-4 py-3 text-sm font-bold text-rose-700">
         {error}
       </div>
     );
@@ -41,83 +43,115 @@ const AdminDashboardPage = () => {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-          Dashboard thống kê nền tảng
-        </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Tổng hợp doanh thu hoa hồng 10%, đơn thuê theo tháng và top sản phẩm theo thời gian thực trên nền tảng đám mây P2P Rental
-        </p>
+      <div className="flex items-center gap-3.5">
+        <HexBadge className="h-14 w-12">
+          <BarChart3 className="h-5 w-5" aria-hidden="true" />
+        </HexBadge>
+        <div>
+          <p className="console-pale text-xs font-black uppercase tracking-[0.18em]">
+            CONSOLE · ANALYTICS
+          </p>
+          <h1 className="console-title font-display text-2xl font-black sm:text-3xl">
+            Dashboard thống kê nền tảng
+          </h1>
+          <p className="console-sub mt-0.5 text-sm font-medium">
+            Tổng hợp doanh thu hoa hồng 10%, đơn thuê theo tháng và top sản phẩm theo thời gian thực
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Doanh thu hoa hồng (10%)
-          </p>
-          <p className="mt-2 font-display text-2xl font-extrabold text-emerald-700 tabular-nums dark:text-emerald-400">
+        <div className="console-card rounded-[24px] p-4 xl:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-extrabold uppercase tracking-wider console-muted">
+              Hoa hồng (10%)
+            </p>
+            <HexBadge className="h-9 w-8">
+              <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </HexBadge>
+          </div>
+          <p className="mt-2 font-display text-xl xl:text-[21px] font-black text-[var(--burnt)] tabular-nums whitespace-nowrap">
             {formatCurrencyVND(summary.totalPlatformRevenue || 0)}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Đơn thuê hoàn tất
-          </p>
-          <p className="mt-2 font-display text-2xl font-extrabold text-slate-900 tabular-nums dark:text-white">
+        <div className="console-card rounded-[24px] p-4 xl:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-extrabold uppercase tracking-wider console-muted">
+              Đơn hoàn tất
+            </p>
+            <HexBadge className="h-9 w-8">
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            </HexBadge>
+          </div>
+          <p className="mt-2 font-display text-xl xl:text-[21px] font-black text-[var(--keyInk)] tabular-nums whitespace-nowrap">
             {summary.totalCompletedBookings || 0}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Món đồ chờ duyệt
-          </p>
-          <p className="mt-2 font-display text-2xl font-extrabold text-amber-600 tabular-nums dark:text-amber-400">
+        <div className="console-card rounded-[24px] p-4 xl:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-extrabold uppercase tracking-wider console-muted">
+              Món chờ duyệt
+            </p>
+            <HexBadge className="h-9 w-8">
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            </HexBadge>
+          </div>
+          <p className="mt-2 font-display text-xl xl:text-[21px] font-black text-amber-700 tabular-nums whitespace-nowrap">
             {summary.pendingItemsCount || 0}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Tranh chấp đang mở
-          </p>
-          <p className="mt-2 font-display text-2xl font-extrabold text-rose-600 tabular-nums dark:text-rose-400">
+        <div className="console-card rounded-[24px] p-4 xl:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-extrabold uppercase tracking-wider console-muted">
+              Tranh chấp mở
+            </p>
+            <HexBadge className="h-9 w-8">
+              <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+            </HexBadge>
+          </div>
+          <p className="mt-2 font-display text-xl xl:text-[21px] font-black text-rose-600 tabular-nums whitespace-nowrap">
             {summary.openReportsCount || 0}
           </p>
         </div>
       </div>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-          Doanh thu hoa hồng & Số đơn theo tháng
-        </h2>
+      <section className="console-card rounded-[26px] p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-lg font-black text-[var(--keyInk)]">
+            Doanh thu hoa hồng &amp; Số đơn theo tháng
+          </h2>
+          <span className="console-pill px-2.5 py-0.5 text-[11px] uppercase">10% FEE</span>
+        </div>
+
         {monthlyRevenue.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-4 text-sm font-medium console-muted">
             Chưa có dữ liệu đơn hoàn tất theo tháng.
           </p>
         ) : (
           <div className="mt-6 space-y-6">
-            <div className="flex h-48 items-end gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div className="console-subcard flex h-52 items-end gap-3 rounded-2xl p-4 pb-3">
               {monthlyRevenue.map((entry) => {
                 const heightPct = Math.max(
-                  10,
+                  12,
                   Math.round(((entry.platformRevenue || 0) / maxMonthlyRevenue) * 100)
                 );
                 return (
                   <div
                     key={entry.label}
-                    className="flex flex-1 flex-col items-center justify-end gap-2 h-full"
+                    className="flex h-full flex-1 flex-col items-center justify-end gap-2"
                   >
-                    <span className="text-xs font-medium text-slate-600 tabular-nums dark:text-slate-300">
+                    <span className="text-xs font-extrabold text-[var(--keyInk)] tabular-nums">
                       {formatCompactVND(entry.platformRevenue)}
                     </span>
                     <div
                       style={{ height: `${heightPct}%` }}
-                      className="w-full max-w-14 rounded-t-md bg-emerald-600 transition-all dark:bg-emerald-500"
+                      className="w-full max-w-14 rounded-t-xl border-t-4 border-[var(--tip)] bg-[var(--esp)] shadow-sm transition-all hover:brightness-110"
                       title={`${entry.label}: ${formatCurrencyVND(entry.platformRevenue)} (${entry.bookingCount} đơn)`}
                     />
-                    <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                    <span className="text-xs font-bold console-muted tabular-nums">
                       {entry.label}
                     </span>
                   </div>
@@ -128,22 +162,22 @@ const AdminDashboardPage = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                    <th className="py-2.5 pr-4 font-semibold">Tháng</th>
-                    <th className="py-2.5 px-4 text-right font-semibold">Số đơn hoàn tất</th>
-                    <th className="py-2.5 px-4 text-right font-semibold">Tổng tiền thuê</th>
-                    <th className="py-2.5 pl-4 text-right font-semibold">Hoa hồng 10%</th>
+                  <tr className="border-b border-black/10 text-xs font-extrabold uppercase console-muted">
+                    <th className="py-2.5 pr-4">Tháng</th>
+                    <th className="py-2.5 px-4 text-right">Số đơn hoàn tất</th>
+                    <th className="py-2.5 px-4 text-right">Tổng tiền thuê</th>
+                    <th className="py-2.5 pl-4 text-right">Hoa hồng 10%</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-black/10">
                   {monthlyRevenue.map((entry) => (
                     <tr key={entry.label}>
-                      <td className="py-2.5 pr-4 font-medium tabular-nums">{entry.label}</td>
-                      <td className="py-2.5 px-4 text-right tabular-nums">{entry.bookingCount}</td>
-                      <td className="py-2.5 px-4 text-right tabular-nums">
+                      <td className="py-2.5 pr-4 font-bold tabular-nums">{entry.label}</td>
+                      <td className="py-2.5 px-4 text-right font-semibold tabular-nums">{entry.bookingCount}</td>
+                      <td className="py-2.5 px-4 text-right font-semibold tabular-nums">
                         {formatCurrencyVND(entry.rentalVolume)}
                       </td>
-                      <td className="py-2.5 pl-4 text-right font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
+                      <td className="py-2.5 pl-4 text-right font-black text-[var(--burnt)] tabular-nums">
                         {formatCurrencyVND(entry.platformRevenue)}
                       </td>
                     </tr>
@@ -156,32 +190,32 @@ const AdminDashboardPage = () => {
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+        <section className="console-card rounded-[26px] p-6">
+          <h2 className="font-display text-lg font-black text-[var(--keyInk)]">
             Top 5 món cho thuê nhiều nhất
           </h2>
           {topItems.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Chưa có dữ liệu.</p>
+            <p className="mt-3 text-sm console-muted">Chưa có dữ liệu.</p>
           ) : (
-            <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+            <ul className="mt-4 divide-y divide-black/10">
               {topItems.map((item) => (
                 <li key={item.itemId} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
                     <Link
                       to={`/items/${item.itemId}`}
-                      className="block truncate text-sm font-semibold text-slate-900 hover:text-emerald-600 dark:text-white"
+                      className="block truncate text-sm font-extrabold text-[var(--keyInk)] hover:text-[var(--burnt)]"
                     >
                       {item.title}
                     </Link>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-medium console-muted">
                       {CATEGORY_LABELS[item.category] || 'Khác'} · {formatCurrencyVND(item.pricePerDay)}/ngày
                     </p>
                   </div>
-                  <div className="text-right shrink-0">
-                    <p className="text-sm font-bold text-slate-900 tabular-nums dark:text-white">
+                  <div className="shrink-0 text-right">
+                    <p className="text-sm font-black text-[var(--keyInk)] tabular-nums">
                       {item.bookingCount} lượt
                     </p>
-                    <p className="text-xs text-emerald-700 tabular-nums dark:text-emerald-400">
+                    <p className="text-xs font-extrabold text-[var(--burnt)] tabular-nums">
                       {formatCurrencyVND(item.totalRentalVolume)}
                     </p>
                   </div>
@@ -191,24 +225,24 @@ const AdminDashboardPage = () => {
           )}
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+        <section className="console-card rounded-[26px] p-6">
+          <h2 className="font-display text-lg font-black text-[var(--keyInk)]">
             Top chủ đồ uy tín nhất
           </h2>
           {topOwners.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Chưa có dữ liệu.</p>
+            <p className="mt-3 text-sm console-muted">Chưa có dữ liệu.</p>
           ) : (
-            <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+            <ul className="mt-4 divide-y divide-black/10">
               {topOwners.map((owner) => (
                 <li key={owner._id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
                     <Link
                       to={`/users/${owner._id}`}
-                      className="block truncate text-sm font-semibold text-slate-900 hover:text-emerald-600 dark:text-white"
+                      className="block truncate text-sm font-extrabold text-[var(--keyInk)] hover:text-[var(--burnt)]"
                     >
                       {owner.name}
                     </Link>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-medium console-muted">
                       {owner.address || 'Thành viên'}
                     </p>
                   </div>

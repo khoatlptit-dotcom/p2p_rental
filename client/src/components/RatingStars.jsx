@@ -27,8 +27,8 @@ const RatingStars = ({
                 <Star
                   className={`${starSize} ${
                     filled
-                      ? 'fill-amber-400 text-amber-400'
-                      : 'text-slate-300 dark:text-slate-600'
+                      ? 'fill-amber-400 text-amber-500'
+                      : 'text-black/20'
                   }`}
                 />
               </button>
@@ -40,8 +40,8 @@ const RatingStars = ({
               key={starValue}
               className={`${starSize} ${
                 filled
-                  ? 'fill-amber-400 text-amber-400'
-                  : 'text-slate-300 dark:text-slate-600'
+                  ? 'fill-amber-400 text-amber-500'
+                  : 'text-black/20'
               }`}
               aria-hidden="true"
             />
@@ -49,7 +49,7 @@ const RatingStars = ({
         })}
       </div>
       {!interactive && (
-        <span className="text-xs font-medium text-slate-600 tabular-nums dark:text-slate-400">
+        <span className="text-xs font-bold console-muted tabular-nums">
           {Number(rating || 0).toFixed(1)}
           {count !== null && ` (${count})`}
         </span>

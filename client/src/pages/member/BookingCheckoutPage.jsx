@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import BookingDateRange from '../../components/BookingDateRange';
 import Button from '../../components/Button';
 import EmptyState from '../../components/EmptyState';
+import HexBadge from '../../components/HexBadge';
 import PriceBreakdown from '../../components/PriceBreakdown';
 import Textarea from '../../components/Textarea';
 import VietQRModal from '../../components/VietQRModal';
@@ -30,7 +31,6 @@ const BookingCheckoutPage = () => {
   const [submitError, setSubmitError] = useState('');
   const [pendingBookingForQr, setPendingBookingForQr] = useState(null);
 
-  // Tự động hủy giữ chỗ và điều hướng về /items khi hết 10 phút đếm ngược
   const handleExpire = useCallback(() => {
     dispatch(clearBookingDraft());
     showToast('Đã hết thời gian giữ chỗ 10 phút. Vui lòng chọn lại lịch thuê.', 'error');
@@ -113,16 +113,18 @@ const BookingCheckoutPage = () => {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-200 bg-amber-50 px-5 py-3.5 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/60 dark:text-amber-200">
-        <div className="flex items-center gap-2.5 text-sm font-medium">
-          <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <div className="console-card mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-3.5">
+        <div className="flex items-center gap-3 text-sm font-bold text-[var(--keyInk)]">
+          <HexBadge className="h-9 w-8">
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+          </HexBadge>
           <span>
             Đang giữ chỗ tạm thời trong phiên đặt lịch. Vui lòng hoàn tất yêu cầu trước khi hết giờ.
           </span>
         </div>
         <span
-          className={`font-mono text-base font-bold tabular-nums ${
-            secondsLeft <= 60 ? 'text-rose-600 dark:text-rose-400' : ''
+          className={`console-pill px-3 py-1 font-mono text-sm tabular-nums ${
+            secondsLeft <= 60 ? 'bg-rose-600 text-white' : ''
           }`}
         >
           {formattedTime}
@@ -131,13 +133,13 @@ const BookingCheckoutPage = () => {
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <form onSubmit={handleSubmitBooking} className="space-y-6 lg:col-span-7">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <h1 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+          <div className="console-card rounded-[26px] p-6">
+            <h1 className="font-display text-xl font-black text-[var(--keyInk)]">
               Xác nhận thông tin đặt thuê
             </h1>
 
             {submitError && (
-              <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+              <div className="mt-4 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">
                 {submitError}
               </div>
             )}
@@ -162,20 +164,20 @@ const BookingCheckoutPage = () => {
               />
             </div>
 
-            <div className="mt-5 flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+            <div className="console-subcard mt-5 flex items-start gap-3 rounded-2xl p-4">
               <input
                 id="checkout-pay-deposit"
                 type="checkbox"
                 checked={payDepositNow}
                 onChange={(e) => setPayDepositNow(e.target.checked)}
-                className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                className="mt-1 h-4 w-4 rounded border-black/25 accent-[var(--esp)] cursor-pointer"
               />
-              <label htmlFor="checkout-pay-deposit" className="text-sm text-slate-700 dark:text-slate-200">
-                <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <QrCode className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+              <label htmlFor="checkout-pay-deposit" className="text-sm text-[var(--keyInk)] cursor-pointer">
+                <span className="inline-flex items-center gap-1.5 font-extrabold">
+                  <QrCode className="h-4 w-4 text-[var(--burnt)]" aria-hidden="true" />
                   Thanh toán cọc ngay bằng mã VietQR
                 </span>
-                <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">
+                <span className="mt-0.5 block text-xs font-medium console-muted">
                   Số tiền cọc {formatCurrencyVND(draft.item.depositAmount)} sẽ tạo mã VietQR chuẩn NAPAS để quét ngay sau khi gửi yêu cầu.
                 </span>
               </label>
@@ -199,9 +201,9 @@ const BookingCheckoutPage = () => {
         </form>
 
         <aside className="lg:col-span-5">
-          <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="console-card space-y-4 rounded-[26px] p-6">
             <div className="flex items-center gap-3">
-              <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
+              <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl border-2 border-white bg-[var(--disc)] shadow-xs">
                 {draft.item.images?.[0] && (
                   <img
                     src={resolveAssetUrl(draft.item.images[0])}
@@ -212,10 +214,10 @@ const BookingCheckoutPage = () => {
                 )}
               </div>
               <div>
-                <h2 className="line-clamp-2 font-display text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="line-clamp-2 font-display text-base font-black text-[var(--keyInk)]">
                   {draft.item.title}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{draft.item.location}</p>
+                <p className="text-xs font-semibold console-muted">{draft.item.location}</p>
               </div>
             </div>
 
@@ -226,8 +228,8 @@ const BookingCheckoutPage = () => {
               depositAmount={draft.item.depositAmount}
             />
 
-            <div className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+            <div className="console-subcard flex items-start gap-2 rounded-2xl p-3 text-xs font-medium console-muted">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--burnt)]" aria-hidden="true" />
               <span>
                 Tổng tiền cuối cùng luôn được máy chủ xác minh lại theo giá gốc tại thời điểm gửi yêu cầu.
               </span>

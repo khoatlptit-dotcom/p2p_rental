@@ -2,11 +2,13 @@ import { Loader2 } from 'lucide-react';
 
 const LoadingSpinner = ({ label = 'Đang tải dữ liệu...', className = '' }) => (
   <div
-    className={`flex flex-col items-center justify-center gap-3 py-12 text-slate-500 dark:text-slate-400 ${className}`}
+    className={`flex flex-col items-center justify-center gap-3 py-12 text-[var(--sub)] ${className}`}
     role="status"
   >
-    <Loader2 className="h-7 w-7 animate-spin text-emerald-600 dark:text-emerald-400" />
-    {label && <span className="text-sm font-medium">{label}</span>}
+    <div className="console-key h-12 w-12">
+      <Loader2 className="h-6 w-6 animate-spin text-[var(--esp)]" />
+    </div>
+    {label && <span className="text-sm font-bold">{label}</span>}
   </div>
 );
 

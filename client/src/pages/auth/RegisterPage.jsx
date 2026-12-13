@@ -1,6 +1,8 @@
+import { UserPlus } from 'lucide-react';
 import { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '../../components/Button';
+import HexBadge from '../../components/HexBadge';
 import Input from '../../components/Input';
 import { ToastContext } from '../../contexts/ToastContext';
 import useAuth from '../../hooks/useAuth';
@@ -79,16 +81,24 @@ const RegisterPage = () => {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <div className="liquid-glass-strong rounded-2xl p-6 sm:p-8">
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-          Đăng ký tài khoản
-        </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      <div className="console-card rounded-[30px] p-6 sm:p-8">
+        <div className="flex items-center gap-3.5">
+          <HexBadge className="h-14 w-12">
+            <UserPlus className="h-5 w-5" aria-hidden="true" />
+          </HexBadge>
+          <div>
+            <span className="console-pill px-2.5 py-0.5 text-[10px] uppercase">NEW MEMBER</span>
+            <h1 className="mt-1 font-display text-2xl font-black text-[var(--keyInk)]">
+              Đăng ký tài khoản
+            </h1>
+          </div>
+        </div>
+        <p className="mt-3 text-sm font-medium console-muted">
           Tham gia cộng đồng thuê và cho thuê đồ an toàn trên P2P Rental
         </p>
 
         {serverError && (
-          <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50/90 px-3.5 py-2.5 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+          <div className="mt-4 rounded-2xl border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-sm font-bold text-rose-700">
             {serverError}
           </div>
         )}
@@ -98,7 +108,7 @@ const RegisterPage = () => {
             type="button"
             disabled={loading}
             onClick={handleGoogleSignUp}
-            className="liquid-glass-subtle liquid-sheen flex w-full items-center justify-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 transition-all duration-150 hover:-translate-y-px hover:border-emerald-500/50 disabled:opacity-60 dark:text-slate-100 cursor-pointer"
+            className="console-btn-secondary liquid-sheen flex w-full items-center justify-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-bold disabled:opacity-60 cursor-pointer"
           >
             <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
@@ -109,10 +119,10 @@ const RegisterPage = () => {
             Đăng ký nhanh bằng Google (Firebase)
           </button>
 
-          <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
-            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+          <div className="my-5 flex items-center gap-3 text-xs font-bold console-muted">
+            <span className="h-px flex-1 bg-black/10" />
             <span>hoặc tạo bằng email</span>
-            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+            <span className="h-px flex-1 bg-black/10" />
           </div>
         </div>
 
@@ -178,9 +188,9 @@ const RegisterPage = () => {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-6 text-center text-sm font-medium console-muted">
           Đã có tài khoản?{' '}
-          <Link to="/login" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
+          <Link to="/login" className="font-extrabold text-[var(--burnt)] hover:underline">
             Đăng nhập
           </Link>
         </p>

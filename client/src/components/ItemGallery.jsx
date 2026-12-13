@@ -11,7 +11,7 @@ const ItemGallery = ({ images = [], title = 'Sản phẩm cho thuê' }) => {
 
   return (
     <div className="space-y-3">
-      <div className="aspect-[4/3] overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
+      <div className="aspect-[4/3] overflow-hidden rounded-[26px] border-[4px] border-white/95 bg-[var(--disc)] shadow-[0_24px_48px_-16px_color-mix(in_srgb,var(--sh)_35%,transparent)]">
         {activeUrl && !failedMap[activeIndex] ? (
           <img
             src={activeUrl}
@@ -26,15 +26,15 @@ const ItemGallery = ({ images = [], title = 'Sản phẩm cho thuê' }) => {
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-100 to-stone-200 text-slate-500 dark:from-slate-800 dark:to-slate-900 dark:text-slate-400">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--disc)] console-muted">
             <Package className="h-12 w-12 opacity-60" aria-hidden="true" />
-            <span className="text-sm font-medium">{title}</span>
+            <span className="text-sm font-bold">{title}</span>
           </div>
         )}
       </div>
 
       {safeImages.length > 1 && (
-        <div className="grid grid-cols-6 gap-2">
+        <div className="grid grid-cols-6 gap-2.5">
           {safeImages.map((img, idx) => {
             const thumbUrl = resolveAssetUrl(img);
             return (
@@ -43,10 +43,10 @@ const ItemGallery = ({ images = [], title = 'Sản phẩm cho thuê' }) => {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Xem ảnh ${idx + 1}`}
-                className={`aspect-square overflow-hidden rounded-lg border transition-all cursor-pointer ${
+                className={`aspect-square overflow-hidden rounded-2xl border-2 bg-[var(--disc)] transition-all cursor-pointer ${
                   idx === activeIndex
-                    ? 'border-emerald-600 ring-2 ring-emerald-600/30'
-                    : 'border-slate-200 opacity-75 hover:opacity-100 dark:border-slate-800'
+                    ? 'border-[var(--esp)] ring-2 ring-[var(--tip)]/50 scale-[1.03]'
+                    : 'border-white/90 opacity-80 hover:opacity-100'
                 }`}
               >
                 {!failedMap[idx] ? (
@@ -63,8 +63,8 @@ const ItemGallery = ({ images = [], title = 'Sản phẩm cho thuê' }) => {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-slate-100 dark:bg-slate-800">
-                    <Package className="h-4 w-4 text-slate-400" />
+                  <div className="flex h-full w-full items-center justify-center bg-[var(--disc)] console-muted">
+                    <Package className="h-4 w-4" />
                   </div>
                 )}
               </button>

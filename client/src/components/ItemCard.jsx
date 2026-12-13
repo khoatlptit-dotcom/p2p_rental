@@ -56,11 +56,11 @@ const ItemCard = ({ item }) => {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="liquid-glass liquid-glass-item group flex flex-col overflow-hidden rounded-2xl"
+      className="console-card liquid-glass-item group flex flex-col overflow-hidden rounded-[24px]"
     >
       <Link
         to={`/items/${item._id}`}
-        className="relative m-2 mb-0 block aspect-[4/3] overflow-hidden rounded-xl bg-stone-100/80 dark:bg-slate-800/80"
+        className="relative m-2.5 mb-0 block aspect-[4/3] overflow-hidden rounded-[18px] border-2 border-white bg-[var(--disc)]"
       >
         {firstImage && !imgError ? (
           <>
@@ -73,38 +73,37 @@ const ItemCard = ({ item }) => {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/55 via-slate-950/15 to-transparent opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 via-black/15 to-transparent opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
             />
-            <span className="liquid-glass-media-plate pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-white opacity-0 transition-all duration-400 ease-out translate-y-2 group-hover:translate-y-0 group-hover:opacity-100">
+            <span className="console-pill pointer-events-none absolute bottom-2.5 right-2.5 px-3 py-1 text-xs opacity-0 transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100">
               Xem chi tiết
               <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
             </span>
           </>
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-stone-100 via-slate-100 to-emerald-50/50 px-4 text-center text-slate-500 dark:from-slate-800 dark:to-slate-900 dark:text-slate-400">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--disc)] px-4 text-center console-muted">
             <Package className="h-8 w-8 opacity-75" aria-hidden="true" />
-            <span className="line-clamp-1 text-xs font-medium">{item.title}</span>
+            <span className="line-clamp-1 text-xs font-bold">{item.title}</span>
           </div>
         )}
       </Link>
 
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
-          <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
-            <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+          <div className="flex items-center gap-1.5 text-xs">
+            <span className="console-pill px-2 py-0.5 text-[10px] uppercase">
               {CATEGORY_LABELS[item.category] || 'Khác'}
             </span>
-            <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1 truncate">
+            <span className="inline-flex items-center gap-1 truncate font-medium console-muted">
               <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
               {item.location}
             </span>
           </div>
 
-          <h3 className="mt-1.5 line-clamp-2 font-display text-base font-bold leading-snug text-slate-900 dark:text-slate-100">
+          <h3 className="mt-2 line-clamp-2 font-display text-base font-extrabold leading-snug text-[var(--keyInk)]">
             <Link
               to={`/items/${item._id}`}
-              className="transition-colors hover:text-emerald-700 dark:hover:text-emerald-400"
+              className="transition-colors hover:text-[var(--burnt)]"
             >
               {item.title}
             </Link>
@@ -115,7 +114,7 @@ const ItemCard = ({ item }) => {
             {owner?.name && (
               <Link
                 to={`/users/${owner._id || owner}`}
-                className="truncate text-xs text-slate-600 transition-colors hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+                className="truncate text-xs font-semibold console-muted transition-colors hover:text-[var(--keyInk)] hover:underline"
               >
                 {owner.name}
               </Link>
@@ -123,14 +122,14 @@ const ItemCard = ({ item }) => {
           </div>
         </div>
 
-        <div className="mt-4 flex items-baseline justify-between border-t border-slate-200/70 pt-3 dark:border-white/10">
+        <div className="mt-4 flex items-baseline justify-between border-t border-black/10 pt-3">
           <div>
-            <span className="font-display text-base font-extrabold text-emerald-700 tabular-nums dark:text-emerald-400">
+            <span className="font-display text-lg font-black text-[var(--burnt)] tabular-nums">
               {formatCurrencyVND(item.pricePerDay)}
             </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400"> / ngày</span>
+            <span className="text-xs font-semibold console-muted"> / ngày</span>
           </div>
-          <span className="text-xs font-medium text-slate-600 tabular-nums dark:text-slate-400">
+          <span className="text-xs font-bold console-muted tabular-nums">
             Cọc {formatCurrencyVND(item.depositAmount)}
           </span>
         </div>

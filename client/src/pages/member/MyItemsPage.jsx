@@ -1,8 +1,9 @@
-import { Edit3, EyeOff, Plus, Send, Trash2 } from 'lucide-react';
+import { Edit3, EyeOff, Package, Plus, Send, Trash2 } from 'lucide-react';
 import { useCallback, useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '../../components/Button';
 import EmptyState from '../../components/EmptyState';
+import HexBadge from '../../components/HexBadge';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Modal from '../../components/Modal';
 import StatusBadge from '../../components/StatusBadge';
@@ -77,13 +78,21 @@ const MyItemsPage = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-            Đồ của tôi
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Quản lý danh sách thiết bị đang đăng, chỉnh sửa giá, ảnh và trạng thái hiển thị
-          </p>
+        <div className="flex items-center gap-3.5">
+          <HexBadge className="h-14 w-12">
+            <Package className="h-5 w-5" aria-hidden="true" />
+          </HexBadge>
+          <div>
+            <p className="console-pale text-xs font-black uppercase tracking-[0.18em]">
+              GARAGE · INVENTORY
+            </p>
+            <h1 className="console-title font-display text-2xl font-black sm:text-3xl">
+              Đồ của tôi
+            </h1>
+            <p className="console-sub mt-0.5 text-sm font-medium">
+              Quản lý danh sách thiết bị đang đăng, chỉnh sửa giá, ảnh và trạng thái hiển thị
+            </p>
+          </div>
         </div>
         <Button onClick={() => navigate('/my-items/new')}>
           <Plus className="h-4 w-4" />
@@ -91,16 +100,16 @@ const MyItemsPage = () => {
         </Button>
       </div>
 
-      <div className="mb-6 flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="console-seg mb-6 flex-wrap rounded-2xl sm:rounded-full">
         {STATUS_TABS.map((tab) => (
           <button
             key={tab.value}
             type="button"
             onClick={() => setStatusFilter(tab.value)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`px-3.5 py-1.5 text-xs whitespace-nowrap cursor-pointer ${
               statusFilter === tab.value
-                ? 'bg-emerald-600 text-white'
-                : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'console-seg-btn console-seg-btn-active'
+                : 'console-seg-btn'
             }`}
           >
             {tab.label}
@@ -109,7 +118,7 @@ const MyItemsPage = () => {
       </div>
 
       {error && (
-        <div className="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+        <div className="console-card mb-6 rounded-2xl border-rose-300 px-4 py-3 text-sm font-bold text-rose-700">
           {error}
         </div>
       )}
@@ -136,10 +145,10 @@ const MyItemsPage = () => {
             return (
               <article
                 key={item._id}
-                className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
+                className="console-card flex flex-col justify-between gap-4 rounded-[24px] p-4 sm:flex-row sm:items-center"
               >
                 <div className="flex items-start gap-4">
-                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
+                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-[var(--disc)] shadow-xs">
                     {thumb ? (
                       <img
                         src={thumb}
@@ -148,7 +157,7 @@ const MyItemsPage = () => {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-xs text-slate-400">
+                      <div className="flex h-full w-full items-center justify-center text-xs font-bold console-muted">
                         Không ảnh
                       </div>
                     )}
@@ -157,23 +166,26 @@ const MyItemsPage = () => {
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge label={statusMeta.label} tone={statusMeta.tone} />
-                      <span className="text-xs text-slate-500 dark:text-slate-400">
-                        {CATEGORY_LABELS[item.category] || 'Khác'} · {item.location}
+                      <span className="console-pill px-2.5 py-0.5 text-[10px] uppercase">
+                        {CATEGORY_LABELS[item.category] || 'Khác'}
+                      </span>
+                      <span className="text-xs font-semibold console-muted">
+                        {item.location}
                       </span>
                     </div>
-                    <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-                      <Link to={`/items/${item._id}`} className="hover:text-emerald-600">
+                    <h2 className="font-display text-base font-black text-[var(--keyInk)]">
+                      <Link to={`/items/${item._id}`} className="hover:text-[var(--burnt)]">
                         {item.title}
                       </Link>
                     </h2>
-                    <p className="text-sm text-slate-600 tabular-nums dark:text-slate-300">
-                      <strong className="text-slate-900 dark:text-white">
+                    <p className="text-sm font-medium console-muted tabular-nums">
+                      <strong className="font-black text-[var(--burnt)]">
                         {formatCurrencyVND(item.pricePerDay)}
                       </strong>
                       /ngày · Cọc {formatCurrencyVND(item.depositAmount)} · {item.rentCount || 0} lượt thuê
                     </p>
                     {item.status === 'rejected' && item.adminNote && (
-                      <p className="text-xs font-medium text-rose-600 dark:text-rose-400">
+                      <p className="text-xs font-bold text-rose-600">
                         Lý do từ chối: {item.adminNote}
                       </p>
                     )}
@@ -182,7 +194,7 @@ const MyItemsPage = () => {
 
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <Button
-                    variant="outline"
+                    variant="secondary"
                     size="sm"
                     onClick={() => navigate(`/my-items/${item._id}/edit`)}
                   >
@@ -192,7 +204,7 @@ const MyItemsPage = () => {
 
                   {item.status === 'approved' && (
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       size="sm"
                       loading={actionLoadingId === item._id}
                       onClick={() => handleStatusChange(item._id, 'hidden')}
@@ -204,7 +216,7 @@ const MyItemsPage = () => {
 
                   {(item.status === 'draft' || item.status === 'hidden') && (
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       size="sm"
                       loading={actionLoadingId === item._id}
                       onClick={() => handleStatusChange(item._id, 'pending')}
@@ -234,12 +246,12 @@ const MyItemsPage = () => {
         onClose={() => setDeleteTarget(null)}
         title="Xác nhận xóa món đồ"
       >
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm font-medium console-muted">
           Bạn có chắc chắn muốn xóa{' '}
-          <strong className="text-slate-900 dark:text-white">{deleteTarget?.title}</strong>? Hành động này không thể hoàn tác.
+          <strong className="font-black text-[var(--keyInk)]">{deleteTarget?.title}</strong>? Hành động này không thể hoàn tác.
         </p>
         <div className="mt-6 flex justify-end gap-3">
-          <Button variant="outline" onClick={() => setDeleteTarget(null)}>
+          <Button variant="secondary" onClick={() => setDeleteTarget(null)}>
             Hủy
           </Button>
           <Button

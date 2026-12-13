@@ -1,8 +1,9 @@
-import { Check, X } from 'lucide-react';
+import { Check, CheckSquare, X } from 'lucide-react';
 import { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../components/Button';
 import EmptyState from '../../components/EmptyState';
+import HexBadge from '../../components/HexBadge';
 import Input from '../../components/Input';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Modal from '../../components/Modal';
@@ -69,18 +70,24 @@ const AdminItemsPage = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex items-center gap-3.5">
+        <HexBadge className="h-14 w-12">
+          <CheckSquare className="h-5 w-5" aria-hidden="true" />
+        </HexBadge>
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
+          <p className="console-pale text-xs font-black uppercase tracking-[0.18em]">
+            MODERATION · ITEMS
+          </p>
+          <h1 className="console-title font-display text-2xl font-black sm:text-3xl">
             Kiểm duyệt món đồ mới
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="console-sub mt-0.5 text-sm font-medium">
             Duyệt món hợp lệ lên sàn hoặc từ chối kèm lý do cho chủ đồ chỉnh sửa
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 dark:border-slate-800 dark:bg-slate-900">
+      <div className="console-card grid grid-cols-1 gap-4 rounded-[24px] p-5 sm:grid-cols-2">
         <Input
           id="admin-item-search"
           label="Tìm theo tên món"
@@ -109,7 +116,7 @@ const AdminItemsPage = () => {
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+        <div className="console-card rounded-2xl border-rose-300 px-4 py-3 text-sm font-bold text-rose-700">
           {error}
         </div>
       )}
@@ -128,10 +135,10 @@ const AdminItemsPage = () => {
             return (
               <article
                 key={item._id}
-                className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
+                className="console-card flex flex-col justify-between gap-4 rounded-[24px] p-4 sm:flex-row sm:items-center"
               >
                 <div className="flex items-start gap-4">
-                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
+                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-[var(--disc)] shadow-xs">
                     {item.images?.[0] && (
                       <img
                         src={resolveAssetUrl(item.images[0])}
@@ -141,21 +148,24 @@ const AdminItemsPage = () => {
                       />
                     )}
                   </div>
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge label={statusMeta.label} tone={statusMeta.tone} />
-                      <span className="text-xs text-slate-500 dark:text-slate-400">
-                        {CATEGORY_LABELS[item.category] || 'Khác'} · {item.location}
+                      <span className="console-pill px-2 py-0.5 text-[10px] uppercase">
+                        {CATEGORY_LABELS[item.category] || 'Khác'}
+                      </span>
+                      <span className="text-xs font-semibold console-muted">
+                        {item.location}
                       </span>
                     </div>
-                    <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-                      <Link to={`/items/${item._id}`} className="hover:text-emerald-600">
+                    <h2 className="font-display text-base font-black text-[var(--keyInk)]">
+                      <Link to={`/items/${item._id}`} className="hover:text-[var(--burnt)]">
                         {item.title}
                       </Link>
                     </h2>
-                    <p className="text-xs text-slate-600 tabular-nums dark:text-slate-300">
-                      Chủ đồ: <strong>{item.ownerId?.name}</strong> ({item.ownerId?.email}) ·{' '}
-                      {formatCurrencyVND(item.pricePerDay)}/ngày · Cọc{' '}
+                    <p className="text-xs font-medium console-muted tabular-nums">
+                      Chủ đồ: <strong className="text-[var(--keyInk)]">{item.ownerId?.name}</strong> ({item.ownerId?.email}) ·{' '}
+                      <strong className="text-[var(--burnt)]">{formatCurrencyVND(item.pricePerDay)}/ngày</strong> · Cọc{' '}
                       {formatCurrencyVND(item.depositAmount)}
                     </p>
                   </div>
@@ -210,8 +220,8 @@ const AdminItemsPage = () => {
           }}
           className="space-y-4"
         >
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Món đồ: <strong className="text-slate-900 dark:text-white">{rejectModalItem?.title}</strong>
+          <p className="text-sm font-medium console-muted">
+            Món đồ: <strong className="font-black text-[var(--keyInk)]">{rejectModalItem?.title}</strong>
           </p>
           <Textarea
             id="reject-admin-note"
@@ -223,7 +233,7 @@ const AdminItemsPage = () => {
             required
           />
           <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setRejectModalItem(null)}>
+            <Button variant="secondary" onClick={() => setRejectModalItem(null)}>
               Hủy
             </Button>
             <Button type="submit" variant="danger" loading={submitting}>

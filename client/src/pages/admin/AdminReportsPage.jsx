@@ -1,7 +1,8 @@
-import { Lock, ShieldCheck, Sparkles, Unlock } from 'lucide-react';
+import { Lock, ShieldAlert, ShieldCheck, Sparkles, Unlock } from 'lucide-react';
 import { useContext, useState } from 'react';
 import Button from '../../components/Button';
 import EmptyState from '../../components/EmptyState';
+import HexBadge from '../../components/HexBadge';
 import Input from '../../components/Input';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Modal from '../../components/Modal';
@@ -24,7 +25,7 @@ const AdminReportsPage = () => {
   const { token } = useAuth();
   const { showToast } = useContext(ToastContext);
 
-  const [activeTab, setActiveTab] = useState('reports'); // reports | users
+  const [activeTab, setActiveTab] = useState('reports');
   const [reportStatus, setReportStatus] = useState('open');
   const [resolveModalReport, setResolveModalReport] = useState(null);
   const [resolutionAction, setResolutionAction] = useState('refund_deposit');
@@ -134,23 +135,31 @@ const AdminReportsPage = () => {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-          Xử lý tranh chấp & Quản lý tài khoản
-        </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Phân xử khiếu nại hoàn cọc/phạt cọc và khóa các tài khoản vi phạm chính sách
-        </p>
+      <div className="flex items-center gap-3.5">
+        <HexBadge className="h-14 w-12">
+          <ShieldAlert className="h-5 w-5" aria-hidden="true" />
+        </HexBadge>
+        <div>
+          <p className="console-pale text-xs font-black uppercase tracking-[0.18em]">
+            DISPUTES &amp; USERS
+          </p>
+          <h1 className="console-title font-display text-2xl font-black sm:text-3xl">
+            Xử lý tranh chấp &amp; Quản lý tài khoản
+          </h1>
+          <p className="console-sub mt-0.5 text-sm font-medium">
+            Phân xử khiếu nại hoàn cọc/phạt cọc và khóa các tài khoản vi phạm chính sách
+          </p>
+        </div>
       </div>
 
-      <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+      <div className="console-seg">
         <button
           type="button"
           onClick={() => setActiveTab('reports')}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+          className={`px-4 py-2 text-sm cursor-pointer ${
             activeTab === 'reports'
-              ? 'bg-emerald-600 text-white'
-              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+              ? 'console-seg-btn console-seg-btn-active'
+              : 'console-seg-btn'
           }`}
         >
           Khiếu nại tranh chấp
@@ -158,10 +167,10 @@ const AdminReportsPage = () => {
         <button
           type="button"
           onClick={() => setActiveTab('users')}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+          className={`px-4 py-2 text-sm cursor-pointer ${
             activeTab === 'users'
-              ? 'bg-emerald-600 text-white'
-              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+              ? 'console-seg-btn console-seg-btn-active'
+              : 'console-seg-btn'
           }`}
         >
           Quản lý tài khoản
@@ -195,7 +204,7 @@ const AdminReportsPage = () => {
               {reports.map((rep) => (
                 <article
                   key={rep._id}
-                  className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                  className="console-card rounded-[24px] p-5"
                 >
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                     <div className="space-y-2">
@@ -204,28 +213,27 @@ const AdminReportsPage = () => {
                           label={rep.status === 'open' ? 'Chờ xử lý' : 'Đã xử lý'}
                           tone={rep.status === 'open' ? 'danger' : 'success'}
                         />
-                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        <span className="console-pill px-2.5 py-0.5 text-[11px]">
                           {REPORT_REASON_LABELS[rep.reasonType] || rep.reasonType}
                         </span>
-                        <span className="text-xs text-slate-400">·</span>
-                        <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                        <span className="text-xs font-semibold console-muted tabular-nums">
                           {formatDateVN(rep.createdAt)}
                         </span>
                       </div>
 
-                      <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                      <h2 className="font-display text-base font-black text-[var(--keyInk)]">
                         {rep.bookingId?.itemId?.title || 'Đơn thuê liên quan'}
                       </h2>
 
-                      <p className="text-xs text-slate-600 dark:text-slate-300">
-                        Người báo cáo: <strong>{rep.reporterId?.name}</strong> · Đối tượng:{' '}
-                        <strong>{rep.reportedUserId?.name}</strong> · Tiền cọc:{' '}
-                        <strong className="tabular-nums">
+                      <p className="text-xs font-medium console-muted">
+                        Người báo cáo: <strong className="text-[var(--keyInk)]">{rep.reporterId?.name}</strong> · Đối tượng:{' '}
+                        <strong className="text-[var(--keyInk)]">{rep.reportedUserId?.name}</strong> · Tiền cọc:{' '}
+                        <strong className="text-[var(--burnt)] tabular-nums">
                           {formatCurrencyVND(rep.bookingId?.depositAmount || 0)}
                         </strong>
                       </p>
 
-                      <p className="text-sm text-slate-700 dark:text-slate-200">{rep.reason}</p>
+                      <p className="text-sm font-medium text-[var(--keyInk)]/90">{rep.reason}</p>
 
                       {rep.evidence?.length > 0 && (
                         <div className="flex flex-wrap gap-2 pt-1">
@@ -235,39 +243,39 @@ const AdminReportsPage = () => {
                               src={resolveAssetUrl(img)}
                               alt="Ảnh bằng chứng"
                               referrerPolicy="no-referrer"
-                              className="h-14 w-14 rounded-lg border border-slate-200 object-cover dark:border-slate-700"
+                              className="h-14 w-14 rounded-xl border-2 border-white object-cover shadow-2xs"
                             />
                           ))}
                         </div>
                       )}
 
                       {rep.status === 'resolved' && (
-                        <div className="rounded-lg bg-slate-50 p-3 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
+                        <div className="console-subcard rounded-2xl p-3 text-xs font-medium text-[var(--keyInk)]">
                           <strong>Kết luận:</strong>{' '}
                           {RESOLUTION_ACTION_LABELS[rep.resolutionAction]} — {rep.adminNote}
                         </div>
                       )}
 
                       {aiAnalyses[rep._id] && (
-                        <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-slate-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-slate-200">
+                        <div className="console-subcard mt-3 rounded-2xl p-4 text-xs text-[var(--keyInk)]">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 font-bold text-emerald-800 dark:text-emerald-300">
-                              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1.5 font-extrabold text-[var(--keyInk)]">
+                              <Sparkles className="h-3.5 w-3.5 text-[var(--burnt)]" aria-hidden="true" />
                               Gợi ý phân xử từ Gemini AI (Độ tin cậy: {aiAnalyses[rep._id].confidence})
                             </span>
-                            <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-                              Đề xuất: {RESOLUTION_ACTION_LABELS[aiAnalyses[rep._id].recommendedAction] || aiAnalyses[rep._id].recommendedAction}
+                            <span className="console-pill px-2.5 py-0.5 text-[11px]">
+                              {RESOLUTION_ACTION_LABELS[aiAnalyses[rep._id].recommendedAction] || aiAnalyses[rep._id].recommendedAction}
                             </span>
                           </div>
-                          <p className="mt-1.5 font-medium">{aiAnalyses[rep._id].summary}</p>
-                          <p className="mt-1 text-slate-600 dark:text-slate-300">
+                          <p className="mt-1.5 font-bold">{aiAnalyses[rep._id].summary}</p>
+                          <p className="mt-1 console-muted">
                             {aiAnalyses[rep._id].reasoning}
                           </p>
                           {rep.status === 'open' && (
                             <div className="mt-2.5">
                               <Button
                                 size="sm"
-                                variant="outline"
+                                variant="secondary"
                                 onClick={() => applyAiSuggestion(rep)}
                               >
                                 Áp dụng gợi ý vào quyết định xử lý
@@ -282,11 +290,11 @@ const AdminReportsPage = () => {
                       <div className="flex flex-col gap-2 shrink-0 sm:items-end">
                         <Button
                           size="sm"
-                          variant="outline"
+                          variant="secondary"
                           loading={aiAnalyzingId === rep._id}
                           onClick={() => handleAnalyzeDispute(rep)}
                         >
-                          <Sparkles className="h-4 w-4 text-emerald-600" />
+                          <Sparkles className="h-4 w-4 text-[var(--burnt)]" />
                           AI Phân tích tranh chấp (Gemini)
                         </Button>
                         <Button
@@ -323,28 +331,28 @@ const AdminReportsPage = () => {
           {usersLoading ? (
             <LoadingSpinner label="Đang tải danh sách thành viên..." />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <div className="console-card overflow-x-auto rounded-[24px]">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                    <th className="px-4 py-3 font-semibold">Thành viên</th>
-                    <th className="px-4 py-3 font-semibold">Vai trò</th>
-                    <th className="px-4 py-3 font-semibold">Uy tín</th>
-                    <th className="px-4 py-3 font-semibold">Trạng thái</th>
-                    <th className="px-4 py-3 text-right font-semibold">Thao tác</th>
+                  <tr className="border-b border-black/10 text-xs font-extrabold uppercase console-muted">
+                    <th className="px-4 py-3">Thành viên</th>
+                    <th className="px-4 py-3">Vai trò</th>
+                    <th className="px-4 py-3">Uy tín</th>
+                    <th className="px-4 py-3">Trạng thái</th>
+                    <th className="px-4 py-3 text-right">Thao tác</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-black/10">
                   {users.map((u) => (
                     <tr key={u._id}>
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-slate-900 dark:text-white">{u.name}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">{u.email}</p>
+                        <p className="font-extrabold text-[var(--keyInk)]">{u.name}</p>
+                        <p className="text-xs font-medium console-muted">{u.email}</p>
                       </td>
-                      <td className="px-4 py-3 text-xs font-medium uppercase text-slate-600 dark:text-slate-300">
+                      <td className="px-4 py-3 text-xs font-extrabold uppercase console-muted">
                         {u.role}
                       </td>
-                      <td className="px-4 py-3 text-xs tabular-nums">
+                      <td className="px-4 py-3 text-xs font-bold tabular-nums">
                         {Number(u.ratingAvg || 0).toFixed(1)} ({u.ratingCount || 0})
                       </td>
                       <td className="px-4 py-3">
@@ -356,7 +364,7 @@ const AdminReportsPage = () => {
                       <td className="px-4 py-3 text-right">
                         {u.role !== 'admin' && (
                           <Button
-                            variant={u.isLocked ? 'outline' : 'danger'}
+                            variant={u.isLocked ? 'secondary' : 'danger'}
                             size="sm"
                             loading={submitting}
                             onClick={() => handleToggleLock(u)}
@@ -412,7 +420,7 @@ const AdminReportsPage = () => {
             required
           />
           <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setResolveModalReport(null)}>
+            <Button variant="secondary" onClick={() => setResolveModalReport(null)}>
               Hủy
             </Button>
             <Button type="submit" loading={submitting}>

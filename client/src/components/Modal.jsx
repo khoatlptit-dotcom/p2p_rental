@@ -17,27 +17,27 @@ const Modal = ({ isOpen, onClose, title, children, maxWidth = 'max-w-lg' }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className={`liquid-glass-strong w-full ${maxWidth} rounded-2xl p-6`}
+        className={`console-card w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-[28px] p-6`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-200/70 pb-3 dark:border-white/10">
-          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+        <div className="mb-4 flex items-center justify-between gap-4 border-b border-black/10 pb-3">
+          <h2 className="font-display text-lg font-black text-[var(--keyInk)]">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="liquid-glass-subtle rounded-xl p-1.5 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white cursor-pointer"
+            className="console-key h-9 w-9 transition-transform hover:scale-105 cursor-pointer"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
         {children}

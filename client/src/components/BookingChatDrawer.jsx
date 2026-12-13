@@ -79,16 +79,14 @@ const BookingChatDrawer = ({ isOpen, onClose, roomId, title, bookingId = null })
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title || 'Trao đổi trực tiếp'} size="md">
       <div className="space-y-3">
-        <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs dark:bg-slate-800/60">
-          <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-            <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
-            Thỏa thuận giờ nhận đồ & kiểm tra phụ kiện
+        <div className="console-subcard flex items-center justify-between rounded-xl px-3 py-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 font-medium console-muted">
+            <MessageCircle className="h-3.5 w-3.5 text-[var(--burnt)]" />
+            Thỏa thuận giờ nhận đồ &amp; kiểm tra phụ kiện
           </span>
           <span
-            className={`inline-flex items-center gap-1 font-semibold ${
-              connected
-                ? 'text-emerald-700 dark:text-emerald-400'
-                : 'text-slate-500 dark:text-slate-400'
+            className={`inline-flex items-center gap-1 font-extrabold ${
+              connected ? 'text-[var(--burnt)]' : 'console-muted'
             }`}
           >
             {connected ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
@@ -96,11 +94,11 @@ const BookingChatDrawer = ({ isOpen, onClose, roomId, title, bookingId = null })
           </span>
         </div>
 
-        <div className="h-72 overflow-y-auto rounded-xl border border-slate-200 bg-stone-50 p-3 space-y-2.5 dark:border-slate-800 dark:bg-slate-950">
+        <div className="h-72 overflow-y-auto rounded-2xl border-2 border-black/10 bg-[var(--disc)]/75 p-3 space-y-2.5">
           {loading ? (
-            <p className="py-10 text-center text-xs text-slate-500">Đang tải lịch sử tin nhắn...</p>
+            <p className="py-10 text-center text-xs console-muted">Đang tải lịch sử tin nhắn...</p>
           ) : messages.length === 0 ? (
-            <p className="py-10 text-center text-xs text-slate-500 dark:text-slate-400">
+            <p className="py-10 text-center text-xs console-muted">
               Chưa có tin nhắn nào. Hãy gửi lời chào để hẹn địa điểm giao nhận!
             </p>
           ) : (
@@ -111,14 +109,14 @@ const BookingChatDrawer = ({ isOpen, onClose, roomId, title, bookingId = null })
                   key={msg._id}
                   className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}
                 >
-                  <span className="mb-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <span className="mb-0.5 text-[11px] font-bold console-muted">
                     {isMine ? 'Bạn' : msg.senderName}
                   </span>
                   <div
-                    className={`max-w-[82%] rounded-xl px-3.5 py-2 text-sm ${
+                    className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-sm font-medium ${
                       isMine
-                        ? 'bg-emerald-600 text-white'
-                        : 'border border-slate-200 bg-white text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100'
+                        ? 'bg-[var(--esp)] text-[var(--gold)] shadow-sm'
+                        : 'border border-black/10 bg-white text-[var(--keyInk)]'
                     }`}
                   >
                     {msg.text}
@@ -140,7 +138,7 @@ const BookingChatDrawer = ({ isOpen, onClose, roomId, title, bookingId = null })
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Nhập tin nhắn trao đổi trực tiếp..."
-            className="flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="console-input flex-1 rounded-full px-4 py-2 text-sm focus:outline-none"
           />
           <Button type="submit" loading={sending} disabled={!draft.trim()}>
             <Send className="h-4 w-4" />

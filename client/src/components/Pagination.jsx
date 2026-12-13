@@ -25,17 +25,17 @@ const Pagination = ({ page = 1, totalPages = 1, onPageChange }) => {
         Trước
       </Button>
 
-      <div className="flex items-center gap-1">
+      <div className="console-seg">
         {pages.map((p) => (
           <button
             key={p}
             type="button"
             onClick={() => onPageChange(p)}
             aria-current={p === page ? 'page' : undefined}
-            className={`h-8 min-w-8 rounded-lg px-2.5 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+            className={`h-8 min-w-8 px-2.5 text-xs tabular-nums cursor-pointer ${
               p === page
-                ? 'bg-emerald-600 text-white'
-                : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'console-seg-btn console-seg-btn-active'
+                : 'console-seg-btn'
             }`}
           >
             {p}

@@ -3,6 +3,7 @@ import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { mirrorItemToFirestore } from '../../../../src/firebase';
 import Button from '../../components/Button';
+import HexBadge from '../../components/HexBadge';
 import Input from '../../components/Input';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Select from '../../components/Select';
@@ -32,7 +33,7 @@ const ItemFormPage = () => {
     status: 'pending',
   });
   const [existingImages, setExistingImages] = useState([]);
-  const [newFiles, setNewFiles] = useState([]); // [{ file, previewUrl, id }]
+  const [newFiles, setNewFiles] = useState([]);
   const [errors, setErrors] = useState({});
   const [loadingInit, setLoadingInit] = useState(isEditMode);
   const [submitting, setSubmitting] = useState(false);
@@ -242,29 +243,39 @@ const ItemFormPage = () => {
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <Link
         to="/my-items"
-        className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+        className="console-topnav-glass mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/80 hover:text-[var(--keyInk)]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Quay lại danh sách đồ của tôi
       </Link>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-          {isEditMode ? 'Chỉnh sửa món đồ' : 'Đăng đồ cho thuê mới'}
-        </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      <div className="console-card rounded-[28px] p-6 sm:p-8">
+        <div className="flex items-center gap-3.5">
+          <HexBadge className="h-14 w-12">
+            <ImagePlus className="h-5 w-5" aria-hidden="true" />
+          </HexBadge>
+          <div>
+            <span className="console-pill px-2.5 py-0.5 text-[10px] uppercase">
+              {isEditMode ? 'EDIT ITEM' : 'NEW LISTING'}
+            </span>
+            <h1 className="mt-1 font-display text-2xl font-black text-[var(--keyInk)]">
+              {isEditMode ? 'Chỉnh sửa món đồ' : 'Đăng đồ cho thuê mới'}
+            </h1>
+          </div>
+        </div>
+        <p className="mt-3 text-sm font-medium console-muted">
           Điền đầy đủ thông tin để người thuê dễ dàng tìm thấy và tin tưởng đặt lịch
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+          <div className="console-subcard rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-900 dark:text-emerald-200">
-                  <Sparkles className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                <p className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[var(--keyInk)]">
+                  <Sparkles className="h-4 w-4 text-[var(--burnt)]" aria-hidden="true" />
                   Trợ lý Gemini AI gợi ý nội dung &amp; định giá
                 </p>
-                <p className="mt-0.5 text-xs text-emerald-800/80 dark:text-emerald-300/80">
+                <p className="mt-0.5 text-xs font-medium console-muted">
                   Nhập tên món đồ bên dưới rồi bấm gợi ý để tự động viết mô tả chuẩn và đề xuất giá thuê/tiền cọc.
                 </p>
               </div>
@@ -285,18 +296,18 @@ const ItemFormPage = () => {
                 onChange={(e) => setAiNote(e.target.value)}
                 placeholder="Ghi chú nhanh cho AI (VD: Mới 98%, kèm 2 pin và thẻ nhớ 128GB)..."
                 aria-label="Ghi chú tình trạng thiết bị cho AI"
-                className="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none dark:border-emerald-800 dark:bg-slate-950 dark:text-slate-100"
+                className="console-input w-full rounded-xl px-3.5 py-2 text-xs focus:outline-none"
               />
             </div>
             {aiMeta && (
-              <div className="mt-3 rounded-lg border border-emerald-200/80 bg-white/90 p-3 text-xs text-slate-700 dark:border-emerald-900/50 dark:bg-slate-900 dark:text-slate-300">
+              <div className="mt-3 rounded-xl border border-black/10 bg-white p-3 text-xs text-[var(--keyInk)]">
                 {aiMeta.priceRationale && (
-                  <p className="font-medium text-emerald-800 dark:text-emerald-300">
+                  <p className="font-bold text-[var(--burnt)]">
                     Cơ sở định giá: {aiMeta.priceRationale}
                   </p>
                 )}
                 {aiMeta.handoverChecklist?.length > 0 && (
-                  <ul className="mt-1.5 list-disc pl-4 space-y-0.5">
+                  <ul className="mt-1.5 list-disc pl-4 space-y-0.5 console-muted">
                     {aiMeta.handoverChecklist.map((check) => (
                       <li key={check}>{check}</li>
                     ))}
@@ -389,7 +400,7 @@ const ItemFormPage = () => {
           <div className="space-y-2">
             <label
               htmlFor="item-images"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-200"
+              className="block text-sm font-bold text-[var(--keyInk)]"
             >
               Hình ảnh sản phẩm (tối đa 6 ảnh, ≤ 3MB/ảnh, JPEG/PNG/WEBP)
             </label>
@@ -398,7 +409,7 @@ const ItemFormPage = () => {
               {existingImages.map((img) => (
                 <div
                   key={img}
-                  className="relative h-24 w-24 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700"
+                  className="relative h-24 w-24 overflow-hidden rounded-2xl border-2 border-white bg-[var(--disc)] shadow-xs"
                 >
                   <img
                     src={resolveAssetUrl(img)}
@@ -410,7 +421,7 @@ const ItemFormPage = () => {
                     type="button"
                     onClick={() => removeExistingImage(img)}
                     aria-label="Xóa ảnh này"
-                    className="absolute right-1 top-1 rounded-full bg-slate-900/75 p-1 text-white hover:bg-rose-600 cursor-pointer"
+                    className="console-key absolute right-1 top-1 h-6 w-6 hover:bg-rose-600 hover:text-white cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -420,7 +431,7 @@ const ItemFormPage = () => {
               {newFiles.map((entry) => (
                 <div
                   key={entry.id}
-                  className="relative h-24 w-24 overflow-hidden rounded-lg border border-emerald-400"
+                  className="relative h-24 w-24 overflow-hidden rounded-2xl border-2 border-[var(--esp)] bg-[var(--disc)] shadow-xs"
                 >
                   <img
                     src={entry.previewUrl}
@@ -431,7 +442,7 @@ const ItemFormPage = () => {
                     type="button"
                     onClick={() => removeNewFile(entry.id)}
                     aria-label="Xóa ảnh mới"
-                    className="absolute right-1 top-1 rounded-full bg-slate-900/75 p-1 text-white hover:bg-rose-600 cursor-pointer"
+                    className="console-key absolute right-1 top-1 h-6 w-6 hover:bg-rose-600 hover:text-white cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -441,7 +452,7 @@ const ItemFormPage = () => {
               {existingImages.length + newFiles.length < MAX_IMAGES && (
                 <label
                   htmlFor="item-images"
-                  className="flex h-24 w-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300 bg-slate-50 text-xs font-medium text-slate-600 hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300"
+                  className="flex h-24 w-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-black/20 bg-[var(--disc)]/70 text-xs font-bold text-[var(--keyInk)] transition-colors hover:border-[var(--esp)] hover:bg-[var(--disc)]"
                 >
                   <ImagePlus className="h-5 w-5" />
                   <span>Thêm ảnh</span>
@@ -458,14 +469,14 @@ const ItemFormPage = () => {
             </div>
 
             {errors.images && (
-              <p className="text-xs font-medium text-rose-600 dark:text-rose-400">
+              <p className="text-xs font-bold text-rose-600">
                 {errors.images}
               </p>
             )}
           </div>
 
-          <div className="flex justify-end gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
-            <Button variant="outline" onClick={() => navigate('/my-items')}>
+          <div className="flex justify-end gap-3 border-t border-black/10 pt-5">
+            <Button variant="secondary" onClick={() => navigate('/my-items')}>
               Hủy
             </Button>
             <Button type="submit" loading={submitting}>

@@ -1,9 +1,20 @@
-import { AlertTriangle, Camera, Check, CreditCard, FileText, MessageCircle, Star, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  Camera,
+  Check,
+  ClipboardList,
+  CreditCard,
+  FileText,
+  MessageCircle,
+  Star,
+  X,
+} from 'lucide-react';
 import { useCallback, useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import BookingChatDrawer from '../../components/BookingChatDrawer';
 import Button from '../../components/Button';
 import EmptyState from '../../components/EmptyState';
+import HexBadge from '../../components/HexBadge';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Modal from '../../components/Modal';
 import Pagination from '../../components/Pagination';
@@ -29,18 +40,17 @@ const MyBookingsPage = () => {
   const { token, user } = useAuth();
   const { showToast } = useContext(ToastContext);
 
-  const [roleTab, setRoleTab] = useState('renter'); // renter | owner
+  const [roleTab, setRoleTab] = useState('renter');
   const [statusFilter, setStatusFilter] = useState('');
   const [page, setPage] = useState(1);
   const [actionLoading, setActionLoading] = useState(false);
 
-  // Modal states
-  const [photoModal, setPhotoModal] = useState(null); // { bookingId, mode: 'handover' | 'return' }
+  const [photoModal, setPhotoModal] = useState(null);
   const [photoFiles, setPhotoFiles] = useState([]);
-  const [reviewModal, setReviewModal] = useState(null); // booking
+  const [reviewModal, setReviewModal] = useState(null);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
-  const [reportModal, setReportModal] = useState(null); // booking
+  const [reportModal, setReportModal] = useState(null);
   const [reportReasonType, setReportReasonType] = useState('damage');
   const [reportReason, setReportReason] = useState('');
   const [reportFiles, setReportFiles] = useState([]);
@@ -173,13 +183,21 @@ const MyBookingsPage = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-            Quản lý đơn thuê
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Theo dõi yêu cầu thuê, duyệt lịch, bàn giao bằng ảnh, đánh giá và xử lý sự cố
-          </p>
+        <div className="flex items-center gap-3.5">
+          <HexBadge className="h-14 w-12">
+            <ClipboardList className="h-5 w-5" aria-hidden="true" />
+          </HexBadge>
+          <div>
+            <p className="console-pale text-xs font-black uppercase tracking-[0.18em]">
+              BOOKINGS · ESCROW
+            </p>
+            <h1 className="console-title font-display text-2xl font-black sm:text-3xl">
+              Quản lý đơn thuê
+            </h1>
+            <p className="console-sub mt-0.5 text-sm font-medium">
+              Theo dõi yêu cầu thuê, duyệt lịch, bàn giao bằng ảnh, đánh giá và xử lý sự cố
+            </p>
+          </div>
         </div>
 
         <div className="w-56">
@@ -201,17 +219,17 @@ const MyBookingsPage = () => {
         </div>
       </div>
 
-      <div className="mb-6 inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+      <div className="console-seg mb-6">
         <button
           type="button"
           onClick={() => {
             setRoleTab('renter');
             setPage(1);
           }}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+          className={`px-4 py-2 text-sm cursor-pointer ${
             roleTab === 'renter'
-              ? 'bg-emerald-600 text-white'
-              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+              ? 'console-seg-btn console-seg-btn-active'
+              : 'console-seg-btn'
           }`}
         >
           Món tôi đi thuê
@@ -222,10 +240,10 @@ const MyBookingsPage = () => {
             setRoleTab('owner');
             setPage(1);
           }}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+          className={`px-4 py-2 text-sm cursor-pointer ${
             roleTab === 'owner'
-              ? 'bg-emerald-600 text-white'
-              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+              ? 'console-seg-btn console-seg-btn-active'
+              : 'console-seg-btn'
           }`}
         >
           Món tôi cho thuê
@@ -233,7 +251,7 @@ const MyBookingsPage = () => {
       </div>
 
       {error && (
-        <div className="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+        <div className="console-card mb-6 rounded-2xl border-rose-300 px-4 py-3 text-sm font-bold text-rose-700">
           {error}
         </div>
       )}
@@ -267,11 +285,11 @@ const MyBookingsPage = () => {
             return (
               <article
                 key={booking._id}
-                className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                className="console-card rounded-[24px] p-5"
               >
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
                   <div className="flex items-start gap-4">
-                    <div className="h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
+                    <div className="h-20 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-[var(--disc)] shadow-xs">
                       {item?.images?.[0] && (
                         <img
                           src={resolveAssetUrl(item.images[0])}
@@ -285,33 +303,33 @@ const MyBookingsPage = () => {
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusBadge label={statusMeta.label} tone={statusMeta.tone} />
-                        <span className="text-xs text-slate-500 dark:text-slate-400">
+                        <span className="console-pill px-2.5 py-0.5 text-[11px]">
                           {booking.depositPaid ? 'Đã thanh toán cọc' : 'Chưa thanh toán cọc'}
                         </span>
                       </div>
 
-                      <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-                        <Link to={`/items/${item?._id}`} className="hover:text-emerald-600">
+                      <h2 className="font-display text-base font-black text-[var(--keyInk)]">
+                        <Link to={`/items/${item?._id}`} className="hover:text-[var(--burnt)]">
                           {item?.title || 'Món đồ'}
                         </Link>
                       </h2>
 
-                      <p className="text-sm text-slate-600 tabular-nums dark:text-slate-300">
+                      <p className="text-sm font-medium console-muted tabular-nums">
                         {formatDateVN(booking.startDate)} – {formatDateVN(booking.endDate)} ({booking.rentalDays} ngày)
                         {' · '}
                         Tổng:{' '}
-                        <strong className="text-slate-900 dark:text-white">
+                        <strong className="font-black text-[var(--burnt)]">
                           {formatCurrencyVND(booking.totalAmount)}
                         </strong>{' '}
                         (Cọc {formatCurrencyVND(booking.depositAmount)})
                       </p>
 
                       {counterparty && (
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs font-medium console-muted">
                           {isRenter ? 'Chủ đồ:' : 'Người thuê:'}{' '}
                           <Link
                             to={`/users/${counterparty._id}`}
-                            className="font-medium text-slate-700 hover:underline dark:text-slate-200"
+                            className="font-extrabold text-[var(--keyInk)] hover:underline"
                           >
                             {counterparty.name}
                           </Link>
@@ -337,7 +355,7 @@ const MyBookingsPage = () => {
 
                     {isRenter && booking.status === 'PENDING' && (
                       <Button
-                        variant="outline"
+                        variant="secondary"
                         size="sm"
                         loading={actionLoading}
                         onClick={() => runSimpleAction(booking._id, 'cancel', {})}
@@ -404,7 +422,7 @@ const MyBookingsPage = () => {
 
                     {booking.status === 'COMPLETED' && (
                       <Button
-                        variant="outline"
+                        variant="secondary"
                         size="sm"
                         onClick={() => {
                           setReviewRating(5);
@@ -433,7 +451,7 @@ const MyBookingsPage = () => {
                       </Button>
                     )}
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       size="sm"
                       onClick={() => setChatBooking(booking)}
                     >
@@ -442,7 +460,7 @@ const MyBookingsPage = () => {
                     </Button>
 
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       size="sm"
                       onClick={() => setContractBooking(booking)}
                     >
@@ -453,10 +471,10 @@ const MyBookingsPage = () => {
                 </div>
 
                 {(booking.handoverImages?.length > 0 || booking.returnImages?.length > 0) && (
-                  <div className="mt-4 flex flex-wrap gap-6 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                  <div className="mt-4 flex flex-wrap gap-6 border-t border-black/10 pt-3 text-xs console-muted">
                     {booking.handoverImages?.length > 0 && (
                       <div>
-                        <p className="mb-1.5 font-medium">Ảnh lúc bàn giao:</p>
+                        <p className="mb-1.5 font-bold text-[var(--keyInk)]">Ảnh lúc bàn giao:</p>
                         <div className="flex gap-2">
                           {booking.handoverImages.map((img) => (
                             <img
@@ -464,7 +482,7 @@ const MyBookingsPage = () => {
                               src={resolveAssetUrl(img)}
                               alt="Ảnh bàn giao"
                               referrerPolicy="no-referrer"
-                              className="h-12 w-12 rounded object-cover"
+                              className="h-12 w-12 rounded-xl border border-white object-cover shadow-2xs"
                             />
                           ))}
                         </div>
@@ -472,7 +490,7 @@ const MyBookingsPage = () => {
                     )}
                     {booking.returnImages?.length > 0 && (
                       <div>
-                        <p className="mb-1.5 font-medium">Ảnh lúc trả đồ:</p>
+                        <p className="mb-1.5 font-bold text-[var(--keyInk)]">Ảnh lúc trả đồ:</p>
                         <div className="flex gap-2">
                           {booking.returnImages.map((img) => (
                             <img
@@ -480,7 +498,7 @@ const MyBookingsPage = () => {
                               src={resolveAssetUrl(img)}
                               alt="Ảnh trả đồ"
                               referrerPolicy="no-referrer"
-                              className="h-12 w-12 rounded object-cover"
+                              className="h-12 w-12 rounded-xl border border-white object-cover shadow-2xs"
                             />
                           ))}
                         </div>
@@ -510,13 +528,13 @@ const MyBookingsPage = () => {
         }
       >
         <form onSubmit={handlePhotoSubmit} className="space-y-4">
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm font-medium console-muted">
             Đính kèm ảnh tình trạng hiện tại của món đồ (tối đa 6 ảnh, ≤ 3MB/ảnh) để làm bằng chứng đối chiếu.
           </p>
           <div>
             <label
               htmlFor="booking-evidence-files"
-              className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200"
+              className="mb-1.5 block text-sm font-bold text-[var(--keyInk)]"
             >
               Chọn ảnh tình trạng
             </label>
@@ -526,11 +544,11 @@ const MyBookingsPage = () => {
               accept="image/jpeg,image/png,image/webp"
               multiple
               onChange={(e) => setPhotoFiles(Array.from(e.target.files || []).slice(0, 6))}
-              className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-emerald-700 dark:text-slate-300"
+              className="block w-full text-sm console-muted file:mr-3 file:rounded-full file:border-0 file:bg-[var(--esp)] file:px-4 file:py-2 file:text-xs file:font-bold file:text-[var(--gold)] cursor-pointer"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="outline" onClick={() => setPhotoModal(null)}>
+            <Button variant="secondary" onClick={() => setPhotoModal(null)}>
               Hủy
             </Button>
             <Button type="submit" loading={actionLoading}>
@@ -547,7 +565,7 @@ const MyBookingsPage = () => {
       >
         <form onSubmit={handleReviewSubmit} className="space-y-4">
           <div>
-            <p className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+            <p className="mb-2 text-sm font-bold text-[var(--keyInk)]">
               Chọn số sao hài lòng
             </p>
             <RatingStars
@@ -567,7 +585,7 @@ const MyBookingsPage = () => {
             required
           />
           <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setReviewModal(null)}>
+            <Button variant="secondary" onClick={() => setReviewModal(null)}>
               Đóng
             </Button>
             <Button type="submit" loading={actionLoading}>
@@ -606,7 +624,7 @@ const MyBookingsPage = () => {
           <div>
             <label
               htmlFor="report-evidence"
-              className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200"
+              className="mb-1.5 block text-sm font-bold text-[var(--keyInk)]"
             >
               Ảnh bằng chứng (tối đa 6 ảnh)
             </label>
@@ -616,11 +634,11 @@ const MyBookingsPage = () => {
               accept="image/jpeg,image/png,image/webp"
               multiple
               onChange={(e) => setReportFiles(Array.from(e.target.files || []).slice(0, 6))}
-              className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-rose-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-rose-700 dark:text-slate-300"
+              className="block w-full text-sm console-muted file:mr-3 file:rounded-full file:border-0 file:bg-rose-600 file:px-4 file:py-2 file:text-xs file:font-bold file:text-white cursor-pointer"
             />
           </div>
           <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setReportModal(null)}>
+            <Button variant="secondary" onClick={() => setReportModal(null)}>
               Hủy
             </Button>
             <Button type="submit" variant="danger" loading={actionLoading}>

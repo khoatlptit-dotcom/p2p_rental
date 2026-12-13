@@ -1,4 +1,12 @@
-import { ArrowLeft, MapPin, MessageCircle, ShieldCheck, User as UserIcon } from 'lucide-react';
+import {
+  ArrowLeft,
+  FileText,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Star,
+  User as UserIcon,
+} from 'lucide-react';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -6,6 +14,7 @@ import BookingChatDrawer from '../../components/BookingChatDrawer';
 import BookingDateRange from '../../components/BookingDateRange';
 import Button from '../../components/Button';
 import EmptyState from '../../components/EmptyState';
+import HexBadge from '../../components/HexBadge';
 import ItemGallery from '../../components/ItemGallery';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import PickupMap from '../../components/PickupMap';
@@ -99,31 +108,41 @@ const ItemDetailPage = () => {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Link
         to="/items"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+        className="console-topnav-glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-[var(--ink)] transition-colors hover:bg-white/80 hover:text-[var(--keyInk)]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Quay lại danh sách đồ
       </Link>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-7">
+        <div className="space-y-7 lg:col-span-7">
           <ItemGallery images={item.images} title={item.title} />
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-              Mô tả chi tiết & Phụ kiện đi kèm
-            </h2>
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          <section className="console-card rounded-[26px] p-6">
+            <div className="flex items-center gap-3">
+              <HexBadge className="h-11 w-10">
+                <FileText className="h-4 w-4" aria-hidden="true" />
+              </HexBadge>
+              <h2 className="font-display text-lg font-black text-[var(--keyInk)]">
+                Mô tả chi tiết &amp; Phụ kiện đi kèm
+              </h2>
+            </div>
+            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-[var(--keyInk)]/90">
               {item.description}
             </p>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                Khu vực giao nhận trực tiếp
-              </h2>
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+          <section className="console-card rounded-[26px] p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-3">
+                <HexBadge className="h-11 w-10">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                </HexBadge>
+                <h2 className="font-display text-lg font-black text-[var(--keyInk)]">
+                  Khu vực giao nhận trực tiếp
+                </h2>
+              </div>
+              <span className="console-pill px-3 py-1 text-xs">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 {item.location}
               </span>
@@ -131,34 +150,39 @@ const ItemDetailPage = () => {
             <PickupMap items={[item]} heightClass="h-60" zoom={13} />
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                Đánh giá từ người thuê ({reviews.length})
-              </h2>
+          <section className="console-card rounded-[26px] p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-3">
+                <HexBadge className="h-11 w-10">
+                  <Star className="h-4 w-4" aria-hidden="true" />
+                </HexBadge>
+                <h2 className="font-display text-lg font-black text-[var(--keyInk)]">
+                  Đánh giá từ người thuê ({reviews.length})
+                </h2>
+              </div>
               <RatingStars rating={item.ratingAvg} count={item.ratingCount} />
             </div>
 
             {reviews.length === 0 ? (
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm font-medium console-muted">
                 Chưa có đánh giá nào cho món đồ này.
               </p>
             ) : (
-              <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+              <ul className="divide-y divide-black/10">
                 {reviews.map((rev) => (
                   <li key={rev._id} className="py-4 first:pt-0 last:pb-0">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      <span className="text-sm font-extrabold text-[var(--keyInk)]">
                         {rev.reviewerId?.name || 'Thành viên'}
                       </span>
-                      <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                      <span className="text-xs font-semibold console-muted tabular-nums">
                         {formatDateVN(rev.createdAt)}
                       </span>
                     </div>
                     <div className="mt-1">
                       <RatingStars rating={rev.rating} count={null} />
                     </div>
-                    <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
+                    <p className="mt-2 text-sm text-[var(--keyInk)]/90">
                       {rev.comment}
                     </p>
                   </li>
@@ -169,35 +193,65 @@ const ItemDetailPage = () => {
         </div>
 
         <aside className="lg:col-span-5">
-          <div className="sticky top-24 space-y-5 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="console-card sticky top-24 space-y-5 rounded-[28px] p-6">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="console-pill px-2.5 py-0.5 text-[11px] uppercase">
                   {CATEGORY_LABELS[item.category] || 'Khác'}
                 </span>
-                <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1">
+                <span className="inline-flex items-center gap-1 font-bold console-muted">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   {item.location}
                 </span>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums">{item.rentCount || 0} lượt thuê</span>
+                <span aria-hidden="true" className="console-muted">·</span>
+                <span className="font-bold console-muted tabular-nums">
+                  {item.rentCount || 0} lượt thuê
+                </span>
               </div>
 
-              <h1 className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white">
+              <h1 className="mt-2.5 font-display text-2xl font-black text-[var(--keyInk)]">
                 {item.title}
               </h1>
 
-              <div className="mt-2 flex items-center justify-between">
+              <div className="mt-2.5 flex items-center justify-between">
                 <RatingStars rating={item.ratingAvg} count={item.ratingCount} />
-                <p className="font-display text-xl font-extrabold text-emerald-700 tabular-nums dark:text-emerald-400">
+                <p className="font-display text-2xl font-black text-[var(--burnt)] tabular-nums">
                   {formatCurrencyVND(item.pricePerDay)}
-                  <span className="text-xs font-normal text-slate-500"> / ngày</span>
+                  <span className="text-xs font-semibold console-muted"> / ngày</span>
                 </p>
               </div>
             </div>
 
-            <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="console-subcard flex items-center gap-2.5 rounded-2xl p-3">
+                <HexBadge className="h-10 w-9">
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                </HexBadge>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider console-muted">
+                    Nhận trực tiếp
+                  </p>
+                  <p className="truncate text-xs font-extrabold text-[var(--keyInk)]">
+                    {item.location}
+                  </p>
+                </div>
+              </div>
+              <div className="console-subcard flex items-center gap-2.5 rounded-2xl p-3">
+                <HexBadge className="h-10 w-9">
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                </HexBadge>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider console-muted">
+                    Cọc Escrow
+                  </p>
+                  <p className="truncate text-xs font-extrabold text-[var(--keyInk)] tabular-nums">
+                    {formatCurrencyVND(item.depositAmount)}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-black/10 pt-4">
               <BookingDateRange
                 startDate={startDate}
                 endDate={endDate}
@@ -217,7 +271,7 @@ const ItemDetailPage = () => {
 
             {isOwnItem ? (
               <Button
-                variant="outline"
+                variant="secondary"
                 className="w-full"
                 onClick={() => navigate(`/my-items/${item._id}/edit`)}
               >
@@ -236,18 +290,18 @@ const ItemDetailPage = () => {
               </Button>
             )}
 
-            <div className="flex items-start gap-2.5 rounded-lg bg-slate-50 p-3 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-              <span>
+            <div className="console-subcard flex items-start gap-2.5 rounded-2xl p-3.5 text-xs">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--burnt)]" aria-hidden="true" />
+              <span className="font-medium console-muted">
                 Tiền cọc được bảo vệ cho tới khi cả hai bên xác nhận hoàn tất trả đồ. Nếu có sự cố, Admin sẽ hỗ trợ xử lý tranh chấp.
               </span>
             </div>
 
             {owner && (
-              <div className="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+              <div className="space-y-3 border-t border-black/10 pt-4">
                 <Link
                   to={`/users/${owner._id}`}
-                  className="flex items-center justify-between gap-3 rounded-lg p-2 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                  className="console-subcard flex items-center justify-between gap-3 rounded-2xl p-3 transition-transform hover:-translate-y-0.5"
                 >
                   <div className="flex items-center gap-3">
                     {owner.avatar ? (
@@ -255,18 +309,18 @@ const ItemDetailPage = () => {
                         src={resolveAssetUrl(owner.avatar)}
                         alt={owner.name}
                         referrerPolicy="no-referrer"
-                        className="h-10 w-10 rounded-full object-cover"
+                        className="h-10 w-10 rounded-full border-2 border-white object-cover shadow-xs"
                       />
                     ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                        <UserIcon className="h-5 w-5" />
-                      </div>
+                      <HexBadge className="h-10 w-9">
+                        <UserIcon className="h-4 w-4" />
+                      </HexBadge>
                     )}
                     <div>
-                      <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                      <p className="text-sm font-extrabold text-[var(--keyInk)]">
                         {owner.name}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-medium console-muted">
                         {owner.address || 'Thành viên xác thực'}
                       </p>
                     </div>
@@ -276,7 +330,7 @@ const ItemDetailPage = () => {
 
                 {!isOwnItem && (
                   <Button
-                    variant="outline"
+                    variant="secondary"
                     className="w-full"
                     onClick={() => {
                       if (!isAuthenticated) {

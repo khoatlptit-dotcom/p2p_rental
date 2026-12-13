@@ -37,22 +37,22 @@ const BookingDateRange = ({
       </div>
 
       {isOverlapping && (
-        <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+        <p className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700">
           Khoảng ngày bạn chọn đang trùng với lịch đã có người thuê. Vui lòng chọn ngày khác.
         </p>
       )}
 
       {!isOverlapping && error && (
-        <p className="text-xs font-medium text-rose-600 dark:text-rose-400">{error}</p>
+        <p className="text-xs font-bold text-rose-600">{error}</p>
       )}
 
       {blockedRanges.length > 0 && (
-        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900/60">
-          <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <CalendarClock className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+        <div className="console-subcard rounded-2xl p-3">
+          <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[var(--keyInk)]">
+            <CalendarClock className="h-3.5 w-3.5 text-[var(--burnt)]" aria-hidden="true" />
             <span>Lịch đã có người thuê</span>
           </div>
-          <ul className="space-y-1 text-xs text-slate-600 tabular-nums dark:text-slate-400">
+          <ul className="space-y-1 text-xs font-medium console-muted tabular-nums">
             {blockedRanges.map((range) => (
               <li key={range._id || `${range.startDate}-${range.endDate}`}>
                 {formatDateVN(range.startDate)} – {formatDateVN(range.endDate)}

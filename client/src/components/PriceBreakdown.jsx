@@ -15,26 +15,26 @@ const PriceBreakdown = ({ startDate, endDate, pricePerDay, depositAmount }) => {
   );
 
   return (
-    <div className="space-y-2.5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-800 dark:bg-slate-900/70">
-      <div className="flex items-center justify-between gap-3 text-slate-600 dark:text-slate-300">
+    <div className="console-subcard space-y-2.5 rounded-2xl p-4 text-sm">
+      <div className="flex items-center justify-between gap-3 console-muted">
         <span>
           Giá thuê ({formatCurrencyVND(pricePerDay)} × {breakdown.rentalDays} ngày)
         </span>
-        <span className="shrink-0 whitespace-nowrap font-medium text-slate-900 tabular-nums dark:text-slate-100">
+        <span className="shrink-0 whitespace-nowrap font-bold text-[var(--keyInk)] tabular-nums">
           {formatCurrencyVND(breakdown.rentalFee)}
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-3 text-slate-600 dark:text-slate-300">
+      <div className="flex items-center justify-between gap-3 console-muted">
         <span>Tiền cọc giữ đồ (hoàn lại khi trả)</span>
-        <span className="shrink-0 whitespace-nowrap font-medium text-slate-900 tabular-nums dark:text-slate-100">
+        <span className="shrink-0 whitespace-nowrap font-bold text-[var(--keyInk)] tabular-nums">
           {formatCurrencyVND(breakdown.depositAmount)}
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-2.5 font-display text-base font-bold text-slate-900 dark:border-slate-700 dark:text-white">
+      <div className="flex items-center justify-between gap-3 border-t border-black/10 pt-2.5 font-display text-base font-black text-[var(--keyInk)]">
         <span>Tổng tạm tính</span>
-        <span className="shrink-0 whitespace-nowrap text-emerald-700 tabular-nums dark:text-emerald-400">
+        <span className="shrink-0 whitespace-nowrap text-[var(--burnt)] tabular-nums">
           {formatCurrencyVND(breakdown.totalAmount)}
         </span>
       </div>

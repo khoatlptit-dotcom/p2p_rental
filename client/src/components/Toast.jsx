@@ -3,11 +3,9 @@ import { useContext } from 'react';
 import { ToastContext } from '../contexts/ToastContext';
 
 const TONE_STYLES = {
-  success:
-    'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/90 dark:text-emerald-100',
-  error:
-    'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/90 dark:text-rose-100',
-  info: 'border-slate-200 bg-white text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100',
+  success: 'console-card border-emerald-300 text-[var(--keyInk)]',
+  error: 'console-card border-rose-400 text-rose-800',
+  info: 'console-card text-[var(--keyInk)]',
 };
 
 const Toast = () => {
@@ -31,17 +29,17 @@ const Toast = () => {
         return (
           <div
             key={toast.id}
-            className={`flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg ${TONE_STYLES[toast.type] || TONE_STYLES.info}`}
+            className={`flex items-start gap-3 rounded-2xl px-4 py-3 ${TONE_STYLES[toast.type] || TONE_STYLES.info}`}
           >
-            <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <p className="flex-1 text-sm font-medium">{toast.message}</p>
+            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--burnt)]" aria-hidden="true" />
+            <p className="flex-1 text-sm font-bold">{toast.message}</p>
             <button
               type="button"
               onClick={() => removeToast(toast.id)}
               aria-label="Đóng thông báo"
-              className="rounded p-0.5 opacity-70 hover:opacity-100 cursor-pointer"
+              className="console-key h-6 w-6 opacity-80 hover:opacity-100 cursor-pointer"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
           </div>
         );
